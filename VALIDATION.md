@@ -30,6 +30,6 @@ The static application export contains numeric summaries and per-example retaine
 
 ## Browser and delivery checks
 
-Browser evidence is recorded in [UI-REVIEW.md](UI-REVIEW.md). Private development screenshots and harness reports are ignored. CI, hosted asset hashes and PageSpeed measurements will be recorded separately after publication; a local check is not deployment evidence.
+Browser evidence is recorded in [UI-REVIEW.md](UI-REVIEW.md). Private development screenshots and harness reports are ignored. The README records successful CI/Pages runs, ten hosted asset hash matches and official mobile/desktop PageSpeed results. The performance-measured application head and the later skip-link publication correction are identified separately; a local check is not deployment evidence.
 
 Spoken VoiceOver, a physical-device run, a rendered print/PDF inspection and OS-level reduced-motion activation are not covered by the automated numerical checks. They must not be described as completed.

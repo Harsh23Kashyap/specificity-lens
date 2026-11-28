@@ -50,3 +50,18 @@ A failed output retains at least one claim marked unsupported by the released an
 The paper’s guarantee averages over calibration and test draws under exchangeability and annotation assumptions. Observed errors on one fixed, small calibration/test split neither certify each answer nor refute that marginal guarantee. The source-mixture application reweights the same test outputs and creates no new independent evidence. The source slice and hash split do not establish representativeness or safety for unseen sources.
 
 The full [source coverage ledger](SOURCE_COVERAGE.md), [protocol](PROTOCOL.md), [findings](FINDINGS.md), [validation record](VALIDATION.md), [UI review](UI-REVIEW.md) and [third-party notices](THIRD_PARTY.md) document these boundaries. Built by Harsh Kashyap with Codex assistance. Independent work, without author affiliation or endorsement.
+
+## Hosted quality checks
+
+The corrected application was measured with official PageSpeed Insights through the browser on 28 November 2026, using Lighthouse 13.6.0. These are single lab runs, not field-traffic guarantees. The service reported no CrUX field data.
+
+| Device | Performance | Accessibility | Best practices | SEO |
+|---|---:|---:|---:|---:|
+| Mobile | 99 | 100 | 100 | 100 |
+| Desktop | 100 | 100 | 100 | 100 |
+
+[Open the measured report](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-specificity-lens/nh05kxcgi270rsrzsoky9x?form_factor=mobile). The measured application commit is `05607bf2533dc4f1bb56387da391e17b58e72a33`, with [successful validation and deployment](https://github.com/Harsh23Kashyap/specificity-lens/actions/runs/46094368610). Mobile FCP/LCP were 945 ms, TBT 0 ms and CLS 0; desktop FCP/LCP were 271 ms, TBT 0 ms and CLS 0.002. The unnecessary button-border animation diagnostic was absent from the fresh report. Pages serves the checked assets with `max-age=600`; its cache-lifetime recommendation remains visible.
+
+A later correction hides the skip link by its full height at enlarged text, in commit `bd7f6fa24c53cf6563d445c7cfabf92a542b7d8d` ([successful deployment](https://github.com/Harsh23Kashyap/specificity-lens/actions/runs/46094622411)). Performance measurements are kept attached to the code actually measured. Ten known hosted assets, including the application, evidence, figures and fonts, returned HTTP 200 and matched local SHA-256 hashes after that correction. Subsequent delivery-note commits do not alter the scientific experiment.
+
+The native keyboard/viewport checks, expanded and source-dialog axe scans, fixes and manual assistive-technology gaps are described in [UI-REVIEW.md](UI-REVIEW.md). An accessibility score of 100 does not replace spoken screen-reader testing.

@@ -39,3 +39,9 @@ The page has one main policy chart, a separate source-mixture triangle, compact 
 The first official PageSpeed report scored 98 for mobile performance and 100 for desktop, with all three other categories at 100. It flagged an unnecessary border-color transition when the default Balanced button became selected. Button color transitions were removed; explanatory SVG motion remains. A fresh report on the corrected deployed assets is recorded below and in the README.
 
 Private screenshots and browser harness reports stay outside the public repository. Public CI, asset-hash checks and official mobile/desktop PageSpeed results are delivery evidence and are recorded after publication, separately from the local checks.
+
+## Final measured report
+
+Official PageSpeed report `nh05kxcgi270rsrzsoky9x`, captured 2026-11-28 at 01:43:43 UTC with Lighthouse 13.6.0, measured application commit `05607bf2533dc4f1bb56387da391e17b58e72a33`. Mobile scored 99/100/100/100 and desktop 100/100/100/100 for performance/accessibility/best practices/SEO. The prior non-composited-animation diagnostic was absent. Mobile FCP/LCP were 945 ms, TBT 0 and CLS 0; desktop FCP/LCP were 271 ms, TBT 0 and CLS 0.002. Speed Index was 3,684 ms mobile and 428 ms desktop. The remaining cache-lifetime recommendation concerns assets served with `max-age=600` on Pages. No field data was available.
+
+The later skip-link correction is recorded separately at `bd7f6fa24c53cf6563d445c7cfabf92a542b7d8d`, with successful CI/Pages run 46094622411. A native hosted desktop check saw the unfocused link end at y = −16 px and the application at 100% text with document width matching its viewport. Scientific and site asset hashes were verified after publication; private numerical and browser proofs remain outside the public repository. See the README for report and deployment links.
