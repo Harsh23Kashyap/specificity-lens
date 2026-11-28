@@ -1,0 +1,155 @@
+{
+  "revision": "6022b4c90c6580f524f123b0cb97bbb61ab621d1",
+  "source_license": "none_declared",
+  "cap_bytes": 4194304,
+  "bytes": 1222460,
+  "files": [
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/README.md",
+      "bytes": 1428,
+      "git_blob_sha1": "b61152e1bc5a22e42460e04877700af2a70250c9",
+      "sha256": "f8c75c296ea1804f7e35517a1b4c143e06d950151c6626d013cdd568f7a55f8e",
+      "local_only": true
+    },
+    {
+      "path": "requirements.txt",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/requirements.txt",
+      "bytes": 43,
+      "git_blob_sha1": "cc20a84b7e21f20ab91d22d507e2478c0e8e4d47",
+      "sha256": "e16c758e9a03f3c85861550fcfb60cba47751986ef8d1b2e92b28aeb88b4e2d1",
+      "local_only": true
+    },
+    {
+      "path": "src/calibrate_thresh.py",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/src/calibrate_thresh.py",
+      "bytes": 21513,
+      "git_blob_sha1": "0b0e110dc134793a4631cca369d1bc48f600ed79",
+      "sha256": "94029fbbe7c68c61f1510f58f1dd3e97fb7ce44ef832e4af7d2b97b0c32eb92a",
+      "local_only": true
+    },
+    {
+      "path": "src/factscore.py",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/src/factscore.py",
+      "bytes": 2042,
+      "git_blob_sha1": "066d5314e6fd923959b5b62535faf1936033d1b5",
+      "sha256": "c9c13e7bb0df44516b40952cae5dbffe1b33cc7826429e8e060926a59de06856",
+      "local_only": true
+    },
+    {
+      "path": "src/factscore_survey.py",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/src/factscore_survey.py",
+      "bytes": 1374,
+      "git_blob_sha1": "1eba46ebd73b0e0decd738c1014bfbb26feda735",
+      "sha256": "5d06d3ed8bb106e69e79fcac305c322326a875ef5c1546f7b018fe93d57230e0",
+      "local_only": true
+    },
+    {
+      "path": "src/main.py",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/src/main.py",
+      "bytes": 1104,
+      "git_blob_sha1": "9c3e208615ef571a717e03f5280b61fbccd7b983",
+      "sha256": "c52924c5b1668a3cecb85801d0564ff69c000e243eb3959c5f1846e0104b885c",
+      "local_only": true
+    },
+    {
+      "path": "src/math_data.py",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/src/math_data.py",
+      "bytes": 2882,
+      "git_blob_sha1": "ddabb41a567a5f7649e1f6413a30f84f77f24da2",
+      "sha256": "e680812ea337f78c0d599b6357ef13fb71700f60607a673114073d8fc6fd02be",
+      "local_only": true
+    },
+    {
+      "path": "src/nq.py",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/src/nq.py",
+      "bytes": 3070,
+      "git_blob_sha1": "b161621429b3193961b36c870ce5373fd50bc719",
+      "sha256": "f98bc5e56c09d2bb04a169e45b826436a882501725efc6bf910a5c8686b6f9a1",
+      "local_only": true
+    },
+    {
+      "path": "src/sayless.py",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/src/sayless.py",
+      "bytes": 6022,
+      "git_blob_sha1": "31dc2a1114146ab0577588ac04f902f69556d556",
+      "sha256": "225529c9a63e99f2c84002f1bdcd584015fe2511b403280eea403f593b455d96",
+      "local_only": true
+    },
+    {
+      "path": "data/MATH_annotations.jsonl",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/data/MATH_annotations.jsonl",
+      "bytes": 88771,
+      "git_blob_sha1": "975293d58d6f597737f1c3b1724daaa3c52939cb",
+      "sha256": "fca15d3fbaa6ec607d994cf7c312e34204ccd383d539995fa7710d00a613ef71",
+      "local_only": true
+    },
+    {
+      "path": "data/factscore_annotations.jsonl",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/data/factscore_annotations.jsonl",
+      "bytes": 108192,
+      "git_blob_sha1": "4b36f498976d54c3d89a57a89486b27bc93de041",
+      "sha256": "c097adf730c6ba365d5179b8002c0758588c24c4b30f4a77c1edb31f8029ddbc",
+      "local_only": true
+    },
+    {
+      "path": "data/nq_annotations.jsonl",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/data/nq_annotations.jsonl",
+      "bytes": 82351,
+      "git_blob_sha1": "aaa8cddc5b3201be4f3d94e8e1443c295fffc1c8",
+      "sha256": "4c1d6ff09c35cd3858408a8951a1132f5a5e951794a320621cbdfdbc54fa689e",
+      "local_only": true
+    },
+    {
+      "path": "out/MATH_subclaims_with_scores.jsonl",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/out/MATH_subclaims_with_scores.jsonl",
+      "bytes": 273396,
+      "git_blob_sha1": "41bdd48e9724d0e8e03c157ce496d8fa0c0ef2a1",
+      "sha256": "dae5930bf20b0b2fc7719f28900d5b582e7c5a9f5cbe329d46e4e0ae2788cd37",
+      "local_only": true
+    },
+    {
+      "path": "out/factscore_subclaims_with_scores.jsonl",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/out/factscore_subclaims_with_scores.jsonl",
+      "bytes": 363608,
+      "git_blob_sha1": "6b1b5abdc0ddd7c2ba67709f4e6b93e89cf98373",
+      "sha256": "f296834632fbba05eab2d4e4d52056a898f6041ab0090c1239a1303e2f7bd385",
+      "local_only": true
+    },
+    {
+      "path": "out/nq_subclaims_with_scores.jsonl",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/out/nq_subclaims_with_scores.jsonl",
+      "bytes": 266611,
+      "git_blob_sha1": "02b69acbc7d56a2a5ad73c9d9b46914172ef7a04",
+      "sha256": "4b707b4883e2500655876f59bc8fb45857cc5e45e90418b5a770310960f18642",
+      "local_only": true
+    },
+    {
+      "path": "out/factscore_a=1_alpha=0.15_conf=frequency+gpt.txt",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/out/factscore_a%3D1_alpha%3D0.15_conf%3Dfrequency%2Bgpt.txt",
+      "bytes": 18,
+      "git_blob_sha1": "95482061a0f03d29b93677ada0efc28b80fbc3fd",
+      "sha256": "baf800268313d64e146153801020f1307d77ea1ed36f9577b3710148685499e4",
+      "local_only": true,
+      "role": "reference threshold; scalar not inspected before freeze"
+    },
+    {
+      "path": "out/MATH_a=1_alpha=0.15_conf=frequency+gpt.txt",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/out/MATH_a%3D1_alpha%3D0.15_conf%3Dfrequency%2Bgpt.txt",
+      "bytes": 18,
+      "git_blob_sha1": "b224c12994147eb8ec3addc7cc7c71d241833756",
+      "sha256": "87d3fee60656493eedabd354d2d8f671e080f7caae39e41854294742192c9e80",
+      "local_only": true,
+      "role": "reference threshold; scalar not inspected before freeze"
+    },
+    {
+      "path": "out/nq_a=1_alpha=0.1_conf=frequency+gpt.txt",
+      "url": "https://raw.githubusercontent.com/tatsu-lab/conformal-factual-lm/6022b4c90c6580f524f123b0cb97bbb61ab621d1/out/nq_a%3D1_alpha%3D0.1_conf%3Dfrequency%2Bgpt.txt",
+      "bytes": 17,
+      "git_blob_sha1": "4f741d32af76a881dbbd612327b7306ad8073062",
+      "sha256": "50dc291327af028a18ef0e9c5ecb16a279ac0c0e8566b7d5b3fac828ce2f4e98",
+      "local_only": true,
+      "role": "reference threshold; scalar not inspected before freeze"
+    }
+  ]
+}

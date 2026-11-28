@@ -1,0 +1,1100 @@
+{
+  "scope": "Identity and source-format preparation only; no threshold or performance outcome.",
+  "namespace": "specificity-split-v1",
+  "counts": {
+    "factscore": {
+      "development": {
+        "examples": 10,
+        "claims": 75
+      },
+      "calibration": {
+        "examples": 15,
+        "claims": 122
+      },
+      "test": {
+        "examples": 25,
+        "claims": 211
+      }
+    },
+    "nq": {
+      "development": {
+        "examples": 10,
+        "claims": 46
+      },
+      "calibration": {
+        "examples": 15,
+        "claims": 87
+      },
+      "test": {
+        "examples": 25,
+        "claims": 161
+      }
+    },
+    "MATH": {
+      "development": {
+        "examples": 10,
+        "claims": 66
+      },
+      "calibration": {
+        "examples": 15,
+        "claims": 69
+      },
+      "test": {
+        "examples": 25,
+        "claims": 158
+      }
+    }
+  },
+  "witnesses": [
+    {
+      "case": "F01",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 11,
+      "prompt_witness": "0650e9f46363c3a566c72b4dddb337bd2066ad3b45490b349ee330d72b458a02"
+    },
+    {
+      "case": "F02",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 5,
+      "prompt_witness": "323648ccc9e5aff9f1e362ccc2252d7618c89bd454373d6da98cb4a7e48fc856"
+    },
+    {
+      "case": "F03",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 9,
+      "prompt_witness": "240121a20b99252f5fbd8bc8b196ce44e7bac2223c7c215838840bef5ca9249c"
+    },
+    {
+      "case": "F04",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 5,
+      "prompt_witness": "e012321c12d267e975459d31b7e5276e75ffc2e1b82a1c4787eda975d81109f1"
+    },
+    {
+      "case": "F05",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 10,
+      "prompt_witness": "212bf5b73aa3bce89f1df640e2364d6957d0b6e25a63f412f14f06f57951ddae"
+    },
+    {
+      "case": "F06",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 10,
+      "prompt_witness": "40d3accb43829ad8d2411cff6c47e6e08e904fa75ddaac8d6b66fe79f15fcb79"
+    },
+    {
+      "case": "F07",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 8,
+      "prompt_witness": "ae775421b209dff7e25e50ac180cfac7c6ec03de89a5e23218d655907927603b"
+    },
+    {
+      "case": "F08",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 5,
+      "prompt_witness": "fbfcf13333b318442fdc73179799012dc8c1ff611e5440c607a91688f5bac706"
+    },
+    {
+      "case": "F09",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 5,
+      "prompt_witness": "1229f628da95ba9758b08feb08cb71dc4d70fe31094cecbd7252cbd3f8efd622"
+    },
+    {
+      "case": "F10",
+      "source": "factscore",
+      "phase": "development",
+      "claims": 7,
+      "prompt_witness": "b293f04015fe92f3f468d676103adc7800824260b99e2a146a949dcd6b47f52c"
+    },
+    {
+      "case": "F11",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 9,
+      "prompt_witness": "d19116263fa9679d5f0ef8685c60dd04e0ab8562324f5df0ecf0d313208bb795"
+    },
+    {
+      "case": "F12",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 7,
+      "prompt_witness": "2abc029974b549e02e5003a28b6c13adeda6e14430d4bb3cc6ca7f46d4f18c85"
+    },
+    {
+      "case": "F13",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 11,
+      "prompt_witness": "43fda49d8a342ee65581de71b93e34a1a5a6b3496a89444388519358aca51dc3"
+    },
+    {
+      "case": "F14",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 5,
+      "prompt_witness": "644e3d1f54e1a5c23e4346044c1a1b1f99d6b0198d8ffa1c90ac1e0bd0501c90"
+    },
+    {
+      "case": "F15",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 6,
+      "prompt_witness": "cc9732b0c0047d6837acf448d199b18e4b7e1a8debc20ac9ef922e4e81d8cb21"
+    },
+    {
+      "case": "F16",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 9,
+      "prompt_witness": "90d68b52dbe1b6b09a761d954f68eaa7ed5dfa574878e250250e64d7f0839e88"
+    },
+    {
+      "case": "F17",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 12,
+      "prompt_witness": "5978b8faf731baa604ac2f9d9edb1e1e9cc1d14075b6e398cb9ceffc04d492eb"
+    },
+    {
+      "case": "F18",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 4,
+      "prompt_witness": "bb573a61a09518d9a6b109588452ff26772355f5625ec4507c8bda812d2210cb"
+    },
+    {
+      "case": "F19",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 9,
+      "prompt_witness": "936427f1ae9a6ad1b74afad4131e225ef3c7613b8f2b780be6b75f3e202fb1bb"
+    },
+    {
+      "case": "F20",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 10,
+      "prompt_witness": "b41996e38b388bf65acd101096948d430ed028576ed172cec2a7df9d7a991396"
+    },
+    {
+      "case": "F21",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 6,
+      "prompt_witness": "3f8ad97ad74b3f6f911fce04975f9e4ec6590b1fdf5c39f8d3d79202c45266eb"
+    },
+    {
+      "case": "F22",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 4,
+      "prompt_witness": "dee2eac6064242757e866776e5ea5c7a627a209cc7d963e31eb1c77a4caf8a45"
+    },
+    {
+      "case": "F23",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 12,
+      "prompt_witness": "88846998903c974f63c74effe5fa1483596c90de76032f6e0b222653e4f95f14"
+    },
+    {
+      "case": "F24",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 8,
+      "prompt_witness": "f33177aacb58d5e8935cfb6f796aba4892e3db2037e38c73635f5d18c82fe94c"
+    },
+    {
+      "case": "F25",
+      "source": "factscore",
+      "phase": "calibration",
+      "claims": 10,
+      "prompt_witness": "e3eb53889db0ffdc032c64db63c97a26d6bd54624b5e8905b23570c27ab2c887"
+    },
+    {
+      "case": "F26",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 8,
+      "prompt_witness": "a9fbecc3ea2339ec09885e910c8a6dea3b2092218d51043b005ba282d19066f5"
+    },
+    {
+      "case": "F27",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 5,
+      "prompt_witness": "3d8700b544a47580145f39e458d24ae7c592c71f78786098fed4aa0462e75b2e"
+    },
+    {
+      "case": "F28",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 8,
+      "prompt_witness": "1021d0e9447b4cfc0c95a4e93b96e9683578a95d03e036cb68fe0738871e2c14"
+    },
+    {
+      "case": "F29",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 9,
+      "prompt_witness": "7e6fea803ee079b17ae3b499f6ecb6ef36e69a272b4a2adadbb4ea6d89ad80e4"
+    },
+    {
+      "case": "F30",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 7,
+      "prompt_witness": "5a8b01a01daf456f12badd182eab4efbbd7113a1e740c2a503fd69105a8e07ec"
+    },
+    {
+      "case": "F31",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 10,
+      "prompt_witness": "12357960c47fcf3bb1744c76f1864ed69f8bb133bd9ce0ce24483bfc97f68e34"
+    },
+    {
+      "case": "F32",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 4,
+      "prompt_witness": "8c87af244978172eeadf0d0ee3bef0f3783a5492717f73145b4517ba9b748a9e"
+    },
+    {
+      "case": "F33",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 8,
+      "prompt_witness": "6de987004b0bd93f64b51152eecd5cde58b165abba4f1c572e81c7cd8d110efb"
+    },
+    {
+      "case": "F34",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 9,
+      "prompt_witness": "253057273dedecd7c16444515375bc74555840622679bbce7865b10513ccaafb"
+    },
+    {
+      "case": "F35",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 6,
+      "prompt_witness": "5b8cd1afa218006408544e7c1be945f5e1b683c24380639ca1bb4f0e11eec79d"
+    },
+    {
+      "case": "F36",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 8,
+      "prompt_witness": "70b95c7d5773941213042fba7cbb97f5f1b4a88ef93c71fed73f8db1b69b789d"
+    },
+    {
+      "case": "F37",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 8,
+      "prompt_witness": "37524efcc6f80d02212aa00bcd486a21d7e25f8327c7a65dc0ac499ce290da94"
+    },
+    {
+      "case": "F38",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 10,
+      "prompt_witness": "fde1c7f33d95a3c5f0cfc9b1246fd55f6d7fbc88c19566dbce68d0c0272b413e"
+    },
+    {
+      "case": "F39",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 10,
+      "prompt_witness": "0be478bd30c0f7294fa494b284394d90f388e806f990d49e8cb3d9435e139c44"
+    },
+    {
+      "case": "F40",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 7,
+      "prompt_witness": "8326875de2b76c9b7b9c3afe95e9fbc24ba8b000b331937977407d00e2b3aa3a"
+    },
+    {
+      "case": "F41",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 9,
+      "prompt_witness": "1f29a2b8d7783f703f4dea5d104ffb5a3aacb1abb0dda972f8ab00f8b39536bd"
+    },
+    {
+      "case": "F42",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 13,
+      "prompt_witness": "9a3130820d34bd3f961984df4ed5da5bae982b6c5e4342a7b9ed87f81b603779"
+    },
+    {
+      "case": "F43",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 11,
+      "prompt_witness": "91d83fcae6fbd2e991863060516731e6a0012c7a837b7b31541b1a7a6fe4dcc2"
+    },
+    {
+      "case": "F44",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 8,
+      "prompt_witness": "ba2bf8e61bc14e33de948ad52f4eea0747c3a7113b30e16bc2a927a2bd0a9cbc"
+    },
+    {
+      "case": "F45",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 10,
+      "prompt_witness": "e399a3a22828f56f0b3deca272f9820b094bc92c216fd89752bb055f812f4025"
+    },
+    {
+      "case": "F46",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 7,
+      "prompt_witness": "3d66ce43f15905ec9bd09b3dfad45df4ff237268eacf29374cb688cafdfc0dc9"
+    },
+    {
+      "case": "F47",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 12,
+      "prompt_witness": "e6f4ea8b883dc15d0a6c7f659cc47ea06ee1df72dd8281cdb47b1633c1b485b6"
+    },
+    {
+      "case": "F48",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 10,
+      "prompt_witness": "e0e9e53e402f3ea7983ab26e1eeb858b74de795bf43662b6cf72818c6e9ad87c"
+    },
+    {
+      "case": "F49",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 6,
+      "prompt_witness": "9b1e0c9b1ee4ed8d336a0b1822cec221f6f6033812b1cd070dcb22a451e95698"
+    },
+    {
+      "case": "F50",
+      "source": "factscore",
+      "phase": "test",
+      "claims": 8,
+      "prompt_witness": "54e2bdd0b4cc42a9ccebf5bd13fdecc1a223336aef9d0b2e4c11d22961bc3e3a"
+    },
+    {
+      "case": "N01",
+      "source": "nq",
+      "phase": "development",
+      "claims": 4,
+      "prompt_witness": "e87c4bcab46fe2c94e62fa49247854d4cc39704463d6b71608b40f08d919cf0b"
+    },
+    {
+      "case": "N02",
+      "source": "nq",
+      "phase": "development",
+      "claims": 3,
+      "prompt_witness": "551b068440d945d0da05af02c42c5873c4b10d8813a7dced8e938851326e2b2c"
+    },
+    {
+      "case": "N03",
+      "source": "nq",
+      "phase": "development",
+      "claims": 5,
+      "prompt_witness": "0949bff641da3310f3c78580f959abe77ee40030d6dfa6c3d3b3ab0dbf6649d2"
+    },
+    {
+      "case": "N04",
+      "source": "nq",
+      "phase": "development",
+      "claims": 4,
+      "prompt_witness": "a28a4c35947b72661da7d3281ba9af283d3af548d3275df5d82cbc3153f14e2f"
+    },
+    {
+      "case": "N05",
+      "source": "nq",
+      "phase": "development",
+      "claims": 8,
+      "prompt_witness": "6ada0a85b14fd3e5feda86fdabe3d3cb9761308cc56f2361117c10fea16c2363"
+    },
+    {
+      "case": "N06",
+      "source": "nq",
+      "phase": "development",
+      "claims": 9,
+      "prompt_witness": "28171255f9810f9b10217988503e85ff159232107ea7cd24090a38f721a50262"
+    },
+    {
+      "case": "N07",
+      "source": "nq",
+      "phase": "development",
+      "claims": 2,
+      "prompt_witness": "5faedaa0093bf1395ffc4d27b9c2576cbf691ea2dc7b67605174abb432c918b1"
+    },
+    {
+      "case": "N08",
+      "source": "nq",
+      "phase": "development",
+      "claims": 3,
+      "prompt_witness": "29ea244cf306437607519daab8b29d3a34be048652bd08fba99b42ec850ce9e3"
+    },
+    {
+      "case": "N09",
+      "source": "nq",
+      "phase": "development",
+      "claims": 1,
+      "prompt_witness": "4a60bd83f3539d51ac5a3f5e6ef00508a9382ea1b946aa20ea2b2cf194bf68d9"
+    },
+    {
+      "case": "N10",
+      "source": "nq",
+      "phase": "development",
+      "claims": 7,
+      "prompt_witness": "a45da0bcc1ed4ab3247cad600013fde59e04e1664f234dbfc4fa01d89c9eb8c6"
+    },
+    {
+      "case": "N11",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 25,
+      "prompt_witness": "513b3dceb898f0fe709567dd487df6e1d97e3d710d0b2fbd4a1b5a1d26f2f735"
+    },
+    {
+      "case": "N12",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 6,
+      "prompt_witness": "0d3fd7f264ce58a00dc5ac46eedace33af3737e253a48dcf45c331add8c4b744"
+    },
+    {
+      "case": "N13",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 3,
+      "prompt_witness": "679f4375d932d599d4a871afb64f4f3704182a3965648673e39ac5ff95a9e498"
+    },
+    {
+      "case": "N14",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 5,
+      "prompt_witness": "b5a485826d06ba5db38bfeea2a2d63c745c43b48d6c64053185202c6fae0fdcf"
+    },
+    {
+      "case": "N15",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 3,
+      "prompt_witness": "8ccd71ec6f88261ad01136c285f67c385a47a1df4fa336253bfb9e0c7c747bf3"
+    },
+    {
+      "case": "N16",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 3,
+      "prompt_witness": "a086c76f93b121a71faba18563c0c75137fde40fbc4fffec1aaf0ae8741d653a"
+    },
+    {
+      "case": "N17",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 3,
+      "prompt_witness": "dae31e0d92f7cfc0123e8c70a1d41eec463535f4eed7dbd550213adf94b65eb7"
+    },
+    {
+      "case": "N18",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 5,
+      "prompt_witness": "8a266c8b149b7200a286e14d760025c7ed960a9016fd1b4db8416c09ff9248ef"
+    },
+    {
+      "case": "N19",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 15,
+      "prompt_witness": "24834664f1348d1cd76735b1bc689bff0872e0a6e00cffed0e1168159332af36"
+    },
+    {
+      "case": "N20",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 2,
+      "prompt_witness": "d1bcf186478c99383eb768062b0e1813abfad980ded96cc4f9dea6599189b0a9"
+    },
+    {
+      "case": "N21",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 4,
+      "prompt_witness": "43a7bf18440089f561e1eac9b125d4f5db7da2a01351f12ad83ac37b52c838a8"
+    },
+    {
+      "case": "N22",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 1,
+      "prompt_witness": "061e79a89f8191f65f297df5770c30e2068e70ac81a7e0e91dc84a4dbb407429"
+    },
+    {
+      "case": "N23",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 5,
+      "prompt_witness": "d59447a7e4ce6092bdc4f33f487f90fd30e3917bafa736009bc0b0e4d582765f"
+    },
+    {
+      "case": "N24",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 5,
+      "prompt_witness": "f5a62bb37c1565be09722b9210c6672fb5d305c0578024ef94533e8d4984d494"
+    },
+    {
+      "case": "N25",
+      "source": "nq",
+      "phase": "calibration",
+      "claims": 2,
+      "prompt_witness": "fbc3e28cbca424dda80f30e00fb6fe2904f8c474e3fbbb19559a9b9be055ba7b"
+    },
+    {
+      "case": "N26",
+      "source": "nq",
+      "phase": "test",
+      "claims": 20,
+      "prompt_witness": "32ca5189f54c58a28ebd0d5cec5d6059876f4d625d5be02042979962b5bcdf5b"
+    },
+    {
+      "case": "N27",
+      "source": "nq",
+      "phase": "test",
+      "claims": 22,
+      "prompt_witness": "d47550f76427ca3365f1c697dfbe227ee9a8e0a1ef4e22ba699d8d417959ac72"
+    },
+    {
+      "case": "N28",
+      "source": "nq",
+      "phase": "test",
+      "claims": 3,
+      "prompt_witness": "420c764dff6faba3481dab2d2fab8c8a2b96a64f4bc018689b5f1ae0872bb6b1"
+    },
+    {
+      "case": "N29",
+      "source": "nq",
+      "phase": "test",
+      "claims": 21,
+      "prompt_witness": "c3e4cc015da9bd34c9fd54361bfe2cf5a44639cc2cd97b9d309ce261d8bcc2bc"
+    },
+    {
+      "case": "N30",
+      "source": "nq",
+      "phase": "test",
+      "claims": 5,
+      "prompt_witness": "628f0d798a43adda1672e1490a78cf774b0b43e6784711bb836e3600816ca682"
+    },
+    {
+      "case": "N31",
+      "source": "nq",
+      "phase": "test",
+      "claims": 9,
+      "prompt_witness": "0a070cf163283503e458d312b3c6b595bb73f278106aaebe1262a14f5007af79"
+    },
+    {
+      "case": "N32",
+      "source": "nq",
+      "phase": "test",
+      "claims": 3,
+      "prompt_witness": "feb757703e359c90da6670781eaaecb41f0b86b79de82f208358e3618b456783"
+    },
+    {
+      "case": "N33",
+      "source": "nq",
+      "phase": "test",
+      "claims": 3,
+      "prompt_witness": "6e100bea34cf6c59d1a716890e54babaa88680bf8e87f40617aad795a6613093"
+    },
+    {
+      "case": "N34",
+      "source": "nq",
+      "phase": "test",
+      "claims": 2,
+      "prompt_witness": "0952ccce43fa7d11db7b4407788a7cba731882c77f2398032c44fa05f66fd3f8"
+    },
+    {
+      "case": "N35",
+      "source": "nq",
+      "phase": "test",
+      "claims": 3,
+      "prompt_witness": "edee986e684340ae310b5f3b9b63e60f16d7c42ea48d05c102ac72dd678ca96d"
+    },
+    {
+      "case": "N36",
+      "source": "nq",
+      "phase": "test",
+      "claims": 2,
+      "prompt_witness": "82c22969d5c7bead5af54db14428e9ed9c9e6e942cfd508a4c2487a5029c67b1"
+    },
+    {
+      "case": "N37",
+      "source": "nq",
+      "phase": "test",
+      "claims": 7,
+      "prompt_witness": "977f6e4e8fd4cbc4434aa819ea6bbe9cbf7ab1af9ce4a56c1b40e9f314bc091e"
+    },
+    {
+      "case": "N38",
+      "source": "nq",
+      "phase": "test",
+      "claims": 5,
+      "prompt_witness": "6dd5c0d8539cf18230b8e0546c32e7894da9815a5e2cd259f4ae41b42701b751"
+    },
+    {
+      "case": "N39",
+      "source": "nq",
+      "phase": "test",
+      "claims": 3,
+      "prompt_witness": "0ea6dd55efbfa7a6f0ac40f218ee3998e5c2899312b0c0f285e9954507b40200"
+    },
+    {
+      "case": "N40",
+      "source": "nq",
+      "phase": "test",
+      "claims": 5,
+      "prompt_witness": "9ef57a0539c792fd90c340d8ce9d59087123a9419eae7e662585987cf5a278a1"
+    },
+    {
+      "case": "N41",
+      "source": "nq",
+      "phase": "test",
+      "claims": 5,
+      "prompt_witness": "be789f61bfde2ec1ed2ce3d149c2ec7d5143a8c8ea5e2dd8c910aadbe06dd217"
+    },
+    {
+      "case": "N42",
+      "source": "nq",
+      "phase": "test",
+      "claims": 2,
+      "prompt_witness": "ba0105a8e567c049aa33c909ae15848150cb0fd6d8b231180df5cd702f369314"
+    },
+    {
+      "case": "N43",
+      "source": "nq",
+      "phase": "test",
+      "claims": 5,
+      "prompt_witness": "6c309ea40af719c76fd471a753e2315bd7965109059e4ae74557072a1c75eeb3"
+    },
+    {
+      "case": "N44",
+      "source": "nq",
+      "phase": "test",
+      "claims": 2,
+      "prompt_witness": "83c500b1f8950f8c025ca745fb21d943d1eb787c96d7db7f80b82e8e7c16de06"
+    },
+    {
+      "case": "N45",
+      "source": "nq",
+      "phase": "test",
+      "claims": 12,
+      "prompt_witness": "0c797272d6835d016c0bae15466e980d7da21e5307a6aaca149c1bbf26680acc"
+    },
+    {
+      "case": "N46",
+      "source": "nq",
+      "phase": "test",
+      "claims": 7,
+      "prompt_witness": "a19a4c027d548a16e68ea1d92abab122b2cf6d8b033750124db29255475451ca"
+    },
+    {
+      "case": "N47",
+      "source": "nq",
+      "phase": "test",
+      "claims": 2,
+      "prompt_witness": "acf7042c183853ec0f421826fd632905c69c990ce8d29dc2894e86c2ef9e4b7f"
+    },
+    {
+      "case": "N48",
+      "source": "nq",
+      "phase": "test",
+      "claims": 6,
+      "prompt_witness": "da147a09115bcb3fb05c0db0644cc4e5b6387a74c4aea2938647399fe7aa0345"
+    },
+    {
+      "case": "N49",
+      "source": "nq",
+      "phase": "test",
+      "claims": 3,
+      "prompt_witness": "ed27f6e24b539f74fefc1e595e12034b4e8995a9b383cee42eac670585d80495"
+    },
+    {
+      "case": "N50",
+      "source": "nq",
+      "phase": "test",
+      "claims": 4,
+      "prompt_witness": "2d6c78472ff857f28f3a0c6fe07b6ba421b1fc35d5d21b216562259e55e0d002"
+    },
+    {
+      "case": "M01",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 5,
+      "prompt_witness": "3e8e0889af1ef4ef78356a420a32fa2938547e79093531d4d477117d7e8ba2c8"
+    },
+    {
+      "case": "M02",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 4,
+      "prompt_witness": "56496e696677f6f90c4a452a52eca67954a65bdb57e3177ef730e9d1d169c4bc"
+    },
+    {
+      "case": "M03",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 13,
+      "prompt_witness": "a02e6db6ff2c8ece9ae3fe60a40f1665983fbbda6bbdb3473faebb52dea818a3"
+    },
+    {
+      "case": "M04",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 5,
+      "prompt_witness": "f4a44055e81e9128fe9c2a6c3ac4b5cc638ea2df61ef1947935fa72fa5e259aa"
+    },
+    {
+      "case": "M05",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 5,
+      "prompt_witness": "7961f94c4d7dfab5bdfee19be3c8057c18b9f4cef908e5e39fa3f8fc21c8d589"
+    },
+    {
+      "case": "M06",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 7,
+      "prompt_witness": "c1ef381d9d2f31ec605d67f619258d9efe7dcd406676674f5b923ebe2a556941"
+    },
+    {
+      "case": "M07",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 4,
+      "prompt_witness": "4db47b5e4a90188b76f59c2b4e43df0b9fa11c3125cd74e837c52adf6c8cc774"
+    },
+    {
+      "case": "M08",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 4,
+      "prompt_witness": "3515bde8f3634a2e944add7a66aa38be7cec099b0770e3679b306cc55c864fb0"
+    },
+    {
+      "case": "M09",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 4,
+      "prompt_witness": "89afea3f7fb4e97339ed8228759166c4a0e4bf26a31f021f494aaf3d2fd4881b"
+    },
+    {
+      "case": "M10",
+      "source": "MATH",
+      "phase": "development",
+      "claims": 15,
+      "prompt_witness": "1f25c3ee43caf2aa4dc88f5f4d27012c51e8138cb853e96452ec84ce030f5088"
+    },
+    {
+      "case": "M11",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 2,
+      "prompt_witness": "5b3ccc487fc674f23ba8b3bcba984386fde6a5f1a8433d057861656719b706da"
+    },
+    {
+      "case": "M12",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 6,
+      "prompt_witness": "a9e58c648b280fb4ef3268f0b3e89ddf18823818120a714db24b26e7a5b8a027"
+    },
+    {
+      "case": "M13",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 4,
+      "prompt_witness": "11ea1744dc2e8eeed81fba6e68da19d91086af9e9e70807c8b32b058a5931401"
+    },
+    {
+      "case": "M14",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 6,
+      "prompt_witness": "64ffbc0f73fc88fd2fa001f5f0924d4a5cc0abd406992f8ec10fd1b080e9900c"
+    },
+    {
+      "case": "M15",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 5,
+      "prompt_witness": "678fdb96d26e7ee4c502fd1cb8a7b6df2c467da014cd4d11f104a937a1fd5c58"
+    },
+    {
+      "case": "M16",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 11,
+      "prompt_witness": "6f60de64dcfbc49d5fe5054d67d97f4eaaca25b86e5de8d2aeaadecef716fd41"
+    },
+    {
+      "case": "M17",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 3,
+      "prompt_witness": "f6ddaf8a6afb2352a23713be5c634070566b30564b68373798f3bd46b4d19357"
+    },
+    {
+      "case": "M18",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 2,
+      "prompt_witness": "93eab46d7c6d26d2093b5b652af32fd09a30099dcd65bd5f3f2415472c779a60"
+    },
+    {
+      "case": "M19",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 3,
+      "prompt_witness": "e53837e521f0d1ef510fe1b9aa0dfee45a8583796757ebf629b4c2f7da037081"
+    },
+    {
+      "case": "M20",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 5,
+      "prompt_witness": "d6fb3c382ad6053a41a5e621b35ca284a9ffe7657f8b383f2270b8a9a49ebde7"
+    },
+    {
+      "case": "M21",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 6,
+      "prompt_witness": "e17092747741f2c9cceacb4ec51acccc46546421199c9a9783579c357e59179b"
+    },
+    {
+      "case": "M22",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 2,
+      "prompt_witness": "ce40ed802266902b9f4b0651304cd3c43f5849d2f1dad5ee14d65b24807ee200"
+    },
+    {
+      "case": "M23",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 2,
+      "prompt_witness": "2295f981349e2a0d7e72bf7af114d956dbb7b7217d696a4ed4c55096bb4ece34"
+    },
+    {
+      "case": "M24",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 6,
+      "prompt_witness": "44717955fabdbc565d6f1c8796564755b876e60cdf36c12b784b468100469112"
+    },
+    {
+      "case": "M25",
+      "source": "MATH",
+      "phase": "calibration",
+      "claims": 6,
+      "prompt_witness": "8134f1638b03b31af33ab7bf281891a3202b0c31effbb4ab5f08e00c27635aa0"
+    },
+    {
+      "case": "M26",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 9,
+      "prompt_witness": "4de3c64ab1ff48d0218b58bd2b7af5685168b24d453a28ba408df29d3f24dc9b"
+    },
+    {
+      "case": "M27",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 4,
+      "prompt_witness": "3f1f4e8a7fa64e30ee252987bb86bb1a74b50279012f7bbd621fab8ff6b82a46"
+    },
+    {
+      "case": "M28",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 4,
+      "prompt_witness": "498a9c7f5f36c93d4ac7594ef9e34a0096cd45865e809e30522051d411126847"
+    },
+    {
+      "case": "M29",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 4,
+      "prompt_witness": "d82e48732e6b2726ac07af70b485746bb7cd0022a81541b36adc077b32d25c21"
+    },
+    {
+      "case": "M30",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 4,
+      "prompt_witness": "566652c892b2b3bebc0dc3764f32c9d2e8feab2b53aa7e7a40da049ab5fd6f4a"
+    },
+    {
+      "case": "M31",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 6,
+      "prompt_witness": "6bc645e66cdc03bfd43dd8c3230c00a92a318a789b892e1d073cd6509f29c019"
+    },
+    {
+      "case": "M32",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 5,
+      "prompt_witness": "4f5e6c3282edffc975f167525382ddb79b8788e98ab0f4cad24e4cd407a761ac"
+    },
+    {
+      "case": "M33",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 5,
+      "prompt_witness": "1621cdde522d4197fd70e37ed3e3155b45cb403dbd150628544a9aa1aed0d1f6"
+    },
+    {
+      "case": "M34",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 4,
+      "prompt_witness": "63f1916b16e346292e837168efc3fd247f86f94b753d106e16740b491af075ff"
+    },
+    {
+      "case": "M35",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 3,
+      "prompt_witness": "75a5ae2198b6f68c8a6385b339a613773b9532e603c0ed2b70d37049385569bf"
+    },
+    {
+      "case": "M36",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 6,
+      "prompt_witness": "e24c9606877f97a0fb37b4bf440e0d031417c9547fc0a49f1d6ae37ed184f6b4"
+    },
+    {
+      "case": "M37",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 7,
+      "prompt_witness": "7b3b593d991586aa7129171ca9c6e2edc77f106386d681b319226d3539b1c709"
+    },
+    {
+      "case": "M38",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 6,
+      "prompt_witness": "dc1ecaa46c1f3a4f68f36a4dc812614b38f4430befedd88eae4ff6ea38c00a0a"
+    },
+    {
+      "case": "M39",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 6,
+      "prompt_witness": "19eccc7248c4e1ce0ae3267ade147d6f9428deaec5752cfbd5eeb234aba76fc1"
+    },
+    {
+      "case": "M40",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 4,
+      "prompt_witness": "05ff19be7b5fd598fd0f78412e9e8e5fb72ba1dcbde4cdbd74cf3881381ad1d9"
+    },
+    {
+      "case": "M41",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 6,
+      "prompt_witness": "2c84e420e44740bfdb29f2222ffd92b05f12b61f92966f8b5759f6127896edfb"
+    },
+    {
+      "case": "M42",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 13,
+      "prompt_witness": "c4548aef7d1bb1107448e522718e03e0e3e9f766a74122658c451b3b8e4d7fac"
+    },
+    {
+      "case": "M43",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 9,
+      "prompt_witness": "a3e654fc9f123aa692ef6ef0a015ddbcd2eb297b130c9f7ef746a223920ffcbb"
+    },
+    {
+      "case": "M44",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 10,
+      "prompt_witness": "693a2174ccb3e5f297ed60da97fb8c2a03dd17df64e14ae63ba00699b2847dc1"
+    },
+    {
+      "case": "M45",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 12,
+      "prompt_witness": "b3c4e2887b283363092b2887fbea577dd5741d3f71bc35b719a4a55cf166ca81"
+    },
+    {
+      "case": "M46",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 8,
+      "prompt_witness": "8a47932da98b26d629e77e2aa5c412ff3ceca7717f4f6356f96e8aa0dc6fc9f2"
+    },
+    {
+      "case": "M47",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 8,
+      "prompt_witness": "679db49f855c5716c292da18e47df65fa7480bbdc88d0c4e80ea7329b6bd15bf"
+    },
+    {
+      "case": "M48",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 4,
+      "prompt_witness": "3939d61d8a296c15ff4b157f4383ea9a3c2a43fe83033b2ad5a009cfed8b37cb"
+    },
+    {
+      "case": "M49",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 6,
+      "prompt_witness": "8dee75dc657991fd8e0784598c9b858697940ee079711c59b2b7e756b1421e2d"
+    },
+    {
+      "case": "M50",
+      "source": "MATH",
+      "phase": "test",
+      "claims": 5,
+      "prompt_witness": "6339f5952b5d6fef7c6f14b892e7cd6c46a8d4292d7b7448b9c24b639a39ca73"
+    }
+  ]
+}

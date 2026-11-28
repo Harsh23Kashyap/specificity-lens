@@ -1,0 +1,10 @@
+{
+  "paper": {
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/mohri24a/mohri24a.pdf",
+    "version": "PMLR 235 camera-ready,19 pages",
+    "bytes": 6874665,
+    "sha256": "6cfdf3a4037d23d367438bb6dbaaee3adfdef9315e1976fb6005d7dd0911f9a5",
+    "coverage": "19 pages,all 1,251 pdftotext-layout lines read through EOF,including references/appendices/captions/tables; Reader second-engine output 1,953 lines verified available"
+  },
+  "arxiv_intake_note": "An earlier arXiv v1 download was acquired (6,389,035 bytes, 22 pages, SHA-256 db98b09066c5a017e065893ca6aa72bd3c3811f931a7b21725f8f9866921d2fa) but not read. The official 19-page PMLR camera-ready paper is selected for full reading."
+}

@@ -1,0 +1,103 @@
+{
+  "phase": "source format only; no correctness/retention/threshold outcomes computed",
+  "files_are": "single JSON object with data array despite .jsonl suffix",
+  "sources": [
+    {
+      "source": "factscore",
+      "examples": 50,
+      "claims": 408,
+      "minimum_claims": 4,
+      "maximum_claims": 13,
+      "zero_claim_examples": 0,
+      "annotation_vocabulary": [
+        "N",
+        "S",
+        "U",
+        "Y"
+      ],
+      "claim_fields": [
+        "annotation",
+        "baseline-ranking-score",
+        "baseline-score",
+        "frequency+gpt-ranking-score",
+        "frequency+gpt-score",
+        "frequency-ranking-score",
+        "frequency-score",
+        "gpt-ranking-score",
+        "gpt-score",
+        "noise",
+        "optimal-ranking-score",
+        "optimal-score",
+        "random-ranking-score",
+        "random-score",
+        "subclaim"
+      ],
+      "annotation_scored_identity": "exact prompt/claim-text/annotation equality, by released row order"
+    },
+    {
+      "source": "nq",
+      "examples": 50,
+      "claims": 294,
+      "minimum_claims": 1,
+      "maximum_claims": 25,
+      "zero_claim_examples": 0,
+      "annotation_vocabulary": [
+        "N",
+        "S",
+        "U",
+        "Y"
+      ],
+      "claim_fields": [
+        "annotation",
+        "baseline-ranking-score",
+        "baseline-score",
+        "frequency+gpt-ranking-score",
+        "frequency+gpt-score",
+        "frequency-ranking-score",
+        "frequency-score",
+        "gpt-ranking-score",
+        "gpt-score",
+        "noise",
+        "optimal-ranking-score",
+        "optimal-score",
+        "random-ranking-score",
+        "random-score",
+        "subclaim"
+      ],
+      "annotation_scored_identity": "exact prompt/claim-text/annotation equality, by released row order"
+    },
+    {
+      "source": "MATH",
+      "examples": 50,
+      "claims": 293,
+      "minimum_claims": 2,
+      "maximum_claims": 15,
+      "zero_claim_examples": 0,
+      "annotation_vocabulary": [
+        "N",
+        "U",
+        "Y",
+        "Y                                                                                                                                                                                                                                                                                                                                                            "
+      ],
+      "claim_fields": [
+        "annotation",
+        "baseline-ranking-score",
+        "baseline-score",
+        "frequency+gpt-ranking-score",
+        "frequency+gpt-score",
+        "frequency-ranking-score",
+        "frequency-score",
+        "gpt-ranking-score",
+        "gpt-score",
+        "noise",
+        "optimal-ranking-score",
+        "optimal-score",
+        "random-ranking-score",
+        "random-score",
+        "subclaim"
+      ],
+      "annotation_scored_identity": "exact prompt/claim-text/annotation equality, by released row order"
+    }
+  ],
+  "duplicate_normalized_prompt_hashes": 0
+}
