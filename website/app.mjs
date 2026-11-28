@@ -196,7 +196,7 @@ function updateMix() {
       h += `<path d="M${a[0] * t + b[0] * (1 - t)} ${a[1] * t + b[1] * (1 - t)}L${a[0] * t + c[0] * (1 - t)} ${a[1] * t + c[1] * (1 - t)}" stroke="#cfd7cb"/>`;
     }
   }
-  h += `<circle class="mix-marker" cx="${cx}" cy="${cy}" r="13" fill="#82620a" stroke="#fff" stroke-width="4"/><text x="70" y="343" text-anchor="middle" class="plot-label">Biographies</text><text x="430" y="343" text-anchor="middle" class="plot-label">Short answers</text><text x="250" y="29" text-anchor="middle" class="plot-label">Math</text><text x="250" y="383" text-anchor="middle" class="axis">Same test answers · new descriptive weights</text>`;
+  h += `<circle class="mix-marker" cx="${cx}" cy="${cy}" r="13" fill="#82620a" stroke="#fff" stroke-width="4"/><text x="70" y="366" text-anchor="middle" class="corner-label">B</text><text x="430" y="366" text-anchor="middle" class="corner-label">Q</text><text x="250" y="34" text-anchor="middle" class="corner-label">M</text>`;
   svg.innerHTML = h;
   if (
     old &&

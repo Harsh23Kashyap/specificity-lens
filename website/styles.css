@@ -1250,3 +1250,8 @@ details p {
     font-size: calc(24px * var(--font-scale));
   }
 }
+
+.mix-diagram .chart-scroll svg{min-width:0;--font-scale:var(--chart-scale,1)}
+.corner-label{font-size:calc(16px * var(--font-scale));font-weight:600;fill:#293431}
+.source-legend{list-style:none;padding:0;display:flex;gap:12px 24px;flex-wrap:wrap;font-size:calc(14px * var(--font-scale));color:var(--muted);margin:12px 0 20px}
+.source-legend li{display:flex;align-items:baseline;gap:8px}.source-legend b{font-weight:600;color:var(--ink)}

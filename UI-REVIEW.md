@@ -18,6 +18,7 @@ The shared text/edit tools were checked at phone width with 200% text. Source, S
 - Expanded tables lacked a keyboard focus target. Every table scroller and horizontally scrollable figure now has a focusable, named region. Root confirmed ArrowRight changes a table’s horizontal scroll position.
 - The heading’s line break could merge its words in an accessible name during editing. Literal whitespace now separates them.
 - An axe scan during the decorative opening fade measured transient blended colors below contrast thresholds. The opening fade was removed. Explanatory replay and the user-driven mixture marker remain; text is stable from first paint.
+- A separate phone screenshot review found the source triangle’s right label cut off by a scroll viewport. That figure now fits its container, uses B/Q/M corner markers and a wrapping HTML legend. Its full source names and source weights remain visible at enlarged text.
 - SVG text was initially at risk of scaling twice. Chart viewports enlarge with the text setting while SVG label coordinates retain their own scale, so the figure grows as one object. It scrolls within its named region rather than stretching the document.
 
 ## Accessibility evidence and limits
