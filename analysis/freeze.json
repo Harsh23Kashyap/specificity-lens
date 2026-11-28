@@ -1,0 +1,8 @@
+{
+  "status": "frozen_before_real_policy_fitting_and_outcomes",
+  "scientific_commit": "47cfd201f389b34d4f9f1a0b927606f89985c446",
+  "frozen_at_utc": "2026-11-28T01:02:21.935756+00:00",
+  "ledger_sha256": "efb178e72592ad35a9dac84d719dc7f89b4fd590f70433db1913ca980711d5be",
+  "parent_and_peer_protocol_review": "approved",
+  "implementation_peer_review": "data/core/study/independent-checker read through EOF; no must-fix"
+}
