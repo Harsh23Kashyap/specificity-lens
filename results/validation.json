@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "public_policy_summaries": 63,
+  "bootstrap_draws": 1000,
+  "mixtures_recounted": 462,
+  "source_replay_draws_recounted": 12000,
+  "local_source_available": true,
+  "independent_test_outcomes_recomputed": 22950,
+  "independent_source_choices_recomputed": 102,
+  "source_threshold_matches": [
+    true,
+    true,
+    true
+  ],
+  "raw_upstream_inputs_published": false
+}
