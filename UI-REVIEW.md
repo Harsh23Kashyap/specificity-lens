@@ -16,6 +16,7 @@ The shared text/edit tools were checked at phone width with 200% text. Source, S
 
 - The primary-result grid expanded to 402.20 pixels at phone/200% text. Grid children now have a zero minimum width, the status can wrap, and its enlarged phone size was reduced. The fresh native check reported 390/390 without hiding overflow.
 - Expanded tables lacked a keyboard focus target. Every table scroller and horizontally scrollable figure now has a focusable, named region. Root confirmed ArrowRight changes a table’s horizontal scroll position.
+- A hosted native 200% check exposed the lower edge of the unfocused skip link: its fixed negative offset was shorter than the enlarged link. The link now translates by its own full height plus a margin and returns visibly on focus.
 - The heading’s line break could merge its words in an accessible name during editing. Literal whitespace now separates them.
 - An axe scan during the decorative opening fade measured transient blended colors below contrast thresholds. The opening fade was removed. Explanatory replay and the user-driven mixture marker remain; text is stable from first paint.
 - A separate phone screenshot review found the source triangle’s right label cut off by a scroll viewport. That figure now fits its container, uses B/Q/M corner markers and a wrapping HTML legend. Its full source names and source weights remain visible at enlarged text.

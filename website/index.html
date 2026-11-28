@@ -782,7 +782,9 @@ details p {
 }
 .skip {
   position: fixed;
-  top: -100px;
+  top: 0;
+  transform: translateY(calc(-100% - 16px));
+  max-width: calc(100vw - 32px);
   left: 16px;
   z-index: 30000;
   background: var(--ink);
@@ -791,6 +793,7 @@ details p {
 }
 .skip:focus {
   top: 12px;
+  transform: none;
 }
 :focus-visible {
   outline: 3px solid var(--accent);
