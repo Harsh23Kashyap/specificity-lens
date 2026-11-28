@@ -1,0 +1,13 @@
+{
+  "ui_skill_sha256": "6b812f80a5178afa62be629838978dcf538bab772527def95e384ec25cb39d80",
+  "ui_skills_package": "0.2.4",
+  "guides": [
+    "ibelick/baseline-ui",
+    "ibelick/fixing-accessibility",
+    "ibelick/fixing-motion-performance"
+  ],
+  "unslop_revision": "620163eedb3529d9cd23a3994ed8d287d06f760d",
+  "framework_boundary": "Existing static HTML/CSS and native controls retained; no framework migration. Motion uses a finite browser animation, not a React library.",
+  "clean_slop": "New prose and UI/code reviewed for vague marketing, filler comments and unsupported success claims. No artificial spacing or invented personal voice.",
+  "frozen_code": "Scientific freeze retained byte-for-byte; later work adds application, docs and delivery only."
+}

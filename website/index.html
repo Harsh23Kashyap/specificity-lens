@@ -1,0 +1,3318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8faf7"><meta name="description" content="An independent saved-output study of conformal factual filtering, with policy replay, source-mixture stress tests and an honest negative extension result."><title>Specificity Lens · Factual filtering, under a closer look</title><link rel="icon" href="favicon.svg"><link rel="preload" as="font" href="fonts/sora/sora-normal-100-800-latin.woff2" type="font/woff2" crossorigin><style id="ui-page-styles">@font-face {
+  font-family: "Sora";
+  src: url("fonts/sora/sora-normal-100-800-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk/hanken-grotesk-normal-100-900-latin.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --font-scale: 1;
+  --paper: #f8faf7;
+  --white: #fff;
+  --ink: #293431;
+  --muted: #56625b;
+  --surface: #eef1eb;
+  --line: #b1bab1;
+  --accent: #82620a;
+  --marker: #f1e3b6;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    calc(17px * var(--font-scale))/1.55 "Hanken Grotesk",
+    sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 5px;
+}
+button,
+a,
+input,
+select,
+summary {
+  touch-action: manipulation;
+}
+button,
+input,
+select,
+summary {
+  min-height: 44px;
+}
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.4;
+  transition:
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+input,
+select {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px;
+  max-width: 100%;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+legend {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+label,
+summary {
+  cursor: pointer;
+}
+output {
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: "Sora", sans-serif;
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+h1 {
+  font-size: calc(clamp(58px, 6.4vw, 88px) * var(--font-scale));
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: calc(clamp(30px, 3.3vw, 44px) * var(--font-scale));
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+h3 {
+  font-size: calc(24px * var(--font-scale));
+  margin-bottom: 16px;
+}
+p {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+.note,
+.chart-caption,
+figcaption {
+  font-size: calc(14px * var(--font-scale));
+  color: var(--muted);
+}
+.small-label {
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 600;
+}
+.page {
+  width: min(1320px, calc(100% - 80px));
+  margin: auto;
+}
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: calc(20px * var(--font-scale));
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+}
+.wordmark svg {
+  flex-shrink: 0;
+}
+.masthead nav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.masthead nav a {
+  color: var(--muted);
+  font-size: calc(15px * var(--font-scale));
+  padding: 10px 0;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+  padding: 48px 0 56px;
+}
+.hero > * {
+  min-width: 0;
+}
+.context {
+  font-size: calc(15px * var(--font-scale));
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.intro {
+  font-size: calc(21px * var(--font-scale));
+  color: var(--muted);
+  max-width: 39ch;
+  margin-bottom: 28px;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--ink);
+  color: var(--white);
+  text-decoration: none;
+  min-height: 48px;
+  border-radius: 8px;
+  padding: 12px 20px;
+}
+.origin {
+  margin-top: 24px;
+  max-width: 41ch;
+}
+.flow-figure {
+  margin: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.figure-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 600;
+}
+.inline-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.inline-controls button {
+  font-size: calc(13px * var(--font-scale));
+  padding: 6px 10px;
+}
+.flow-figure figcaption {
+  margin-top: 4px;
+  min-height: 44px;
+}
+.verdict {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 40px;
+  padding: 28px 0;
+  border-block: 1px solid var(--line);
+}
+.verdict strong {
+  font-size: calc(42px * var(--font-scale));
+  line-height: 1.15;
+  font-family: "Sora", sans-serif;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  margin-bottom: 12px;
+}
+.verdict strong span {
+  font-size: calc(26px * var(--font-scale));
+}
+.verdict .status {
+  font-size: calc(28px * var(--font-scale));
+  color: var(--accent);
+}
+.verdict p {
+  font-size: calc(15px * var(--font-scale));
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.verdict .small-label {
+  color: var(--ink);
+}
+.section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 32px;
+}
+.section-head > div {
+  max-width: 680px;
+}
+.section-head > p {
+  max-width: 40ch;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.section-label {
+  font-size: calc(14px * var(--font-scale));
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.bench {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+}
+.bench > * {
+  min-width: 0;
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.policy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.policy-list label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 8px;
+  min-height: 52px;
+  border-radius: 8px;
+}
+.policy-list label:has(input:checked) {
+  background: var(--surface);
+}
+.policy-list span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.policy-list small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(13px * var(--font-scale));
+  margin-top: 3px;
+}
+.range-label {
+  display: block;
+  font-weight: 600;
+}
+.controls output,
+.mix-controls output,
+.exercise-controls output {
+  float: right;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 8px;
+}
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: calc(13px * var(--font-scale));
+}
+.bench-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.bench-title h3 {
+  margin: 0;
+}
+.bench-title > span {
+  color: var(--muted);
+}
+.metrics {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: 24px 0;
+  margin: 0 0 12px;
+}
+.metrics > div {
+  min-width: 0;
+}
+.metrics span {
+  color: var(--muted);
+  font-size: calc(14px * var(--font-scale));
+  display: block;
+}
+.metrics strong {
+  display: block;
+  font-size: calc(34px * var(--font-scale));
+  font-weight: 500;
+  font-family: "Sora", sans-serif;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  margin-top: 8px;
+}
+.chart-scroll {
+  overflow: auto;
+  scrollbar-color: var(--line) var(--surface);
+  max-width: 100%;
+  border-radius: 8px;
+}
+.chart-scroll svg {
+  display: block;
+  width: 100%;
+  min-width: calc(680px * var(--chart-scale, 1));
+  height: auto;
+}
+.chart-scroll.compact svg {
+  min-width: calc(450px * var(--chart-scale, 1));
+}
+.chart-scroll.flow svg {
+  min-width: calc(550px * var(--chart-scale, 1));
+}
+svg text {
+  font-family: "Hanken Grotesk", sans-serif;
+}
+svg .axis {
+  fill: #56625b;
+  font-size: calc(13px * var(--font-scale));
+}
+svg .plot-label {
+  fill: #293431;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 500;
+}
+svg .big-svg {
+  font-family: "Sora", sans-serif;
+  font-size: calc(39px * var(--font-scale));
+  font-weight: 500;
+  fill: #293431;
+}
+svg .value {
+  fill: #82620a;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 600;
+}
+.chart-caption {
+  margin: 12px 0 20px;
+  max-width: 75ch;
+}
+.source-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+.source-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 95px;
+  gap: 16px;
+  align-items: center;
+  font-size: calc(14px * var(--font-scale));
+}
+.source-row .track {
+  height: 12px;
+  border-radius: 3px;
+  background: var(--surface);
+  position: relative;
+}
+.source-row .bar {
+  height: 12px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+.source-row .target {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 2px solid var(--accent);
+}
+.source-row .count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.table-scroll {
+  overflow: auto;
+  max-height: 420px;
+  scrollbar-color: var(--line) var(--surface);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: calc(14px * var(--font-scale));
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  text-align: left;
+  font-weight: 600;
+  margin: 12px 0;
+}
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  font-weight: 600;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+tr.selected {
+  background: var(--marker);
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  margin-top: 20px;
+}
+summary {
+  display: list-item;
+  font-weight: 600;
+  align-content: center;
+}
+details p {
+  margin-top: 12px;
+  color: var(--muted);
+}
+.caution {
+  background: var(--surface);
+  padding: 16px 20px;
+  border-radius: 8px;
+  font-size: calc(15px * var(--font-scale));
+  margin: 24px 0 0;
+}
+.mix-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.mix-layout > *,
+.case-layout > *,
+.exercise-layout > *,
+.scope-layout > * {
+  min-width: 0;
+}
+.mix-controls {
+  padding-top: 8px;
+}
+.preset-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.preset-row button {
+  font-size: calc(14px * var(--font-scale));
+}
+#mix-sliders label {
+  display: block;
+  font-weight: 500;
+  margin-top: 16px;
+}
+#mix-sliders input {
+  margin: 8px 0;
+}
+.mix-controls .metrics {
+  gap: 28px;
+  padding-bottom: 8px;
+}
+.mix-controls .metrics strong {
+  font-size: calc(29px * var(--font-scale));
+}
+.case-filters {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr auto;
+  gap: 16px;
+  margin: 24px 0 12px;
+  align-items: end;
+}
+.case-filters label {
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 500;
+}
+.case-filters select,
+.case-filters input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.case-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+}
+.case-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-content: start;
+  max-height: 340px;
+  overflow: auto;
+  padding: 4px;
+}
+.case-option {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 4px;
+  padding: 10px;
+  flex-shrink: 0;
+  min-height: 68px;
+  height: auto;
+}
+.case-option small {
+  font-size: calc(12px * var(--font-scale));
+}
+.case-detail {
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.case-detail .metrics {
+  gap: 24px;
+}
+.case-detail .metrics strong {
+  font-size: calc(28px * var(--font-scale));
+}
+.case-detail h3 {
+  margin-bottom: 12px;
+}
+.empty {
+  padding: 20px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+.exercise-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 40px;
+}
+.exercise-sheet {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+.sheet-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+}
+.claim-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px 96px;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--surface);
+  font-size: calc(16px * var(--font-scale));
+  align-items: center;
+}
+.claim-row.removed {
+  color: var(--muted);
+}
+.claim-row.removed .claim-text {
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+.claim-score {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.claim-status {
+  font-size: calc(13px * var(--font-scale));
+  text-align: right;
+}
+.claim-row.kept .claim-status {
+  background: var(--marker);
+  border-radius: 4px;
+  padding: 4px;
+}
+.claim-row .truth {
+  display: block;
+  font-size: calc(13px * var(--font-scale));
+  margin-top: 4px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.exercise-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.exercise-controls fieldset label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+}
+.exercise-controls > label {
+  display: block;
+  font-weight: 500;
+}
+.exercise-controls input[type="range"] {
+  display: block;
+  margin-top: 8px;
+}
+.scope-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.replay-result {
+  display: flex;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+.replay-result strong {
+  font-size: calc(44px * var(--font-scale));
+  font-family: "Sora", sans-serif;
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.replay-result p {
+  color: var(--muted);
+  max-width: 41ch;
+  margin: 0;
+}
+.scope-notes details:first-child {
+  margin-top: 0;
+}
+.resource-links {
+  display: flex;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin: 24px 0 16px;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px 0 112px;
+  font-size: calc(14px * var(--font-scale));
+  color: var(--muted);
+}
+.footer p {
+  max-width: 70ch;
+}
+.error {
+  padding: 20px;
+  background: var(--marker);
+  border-radius: 8px;
+  margin-top: 24px;
+}
+.error button {
+  margin-inline: 12px;
+}
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 30000;
+  background: var(--ink);
+  color: var(--white);
+  padding: 12px;
+}
+.skip:focus {
+  top: 12px;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+#ui-toolbar {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 3px 16px #29343112;
+  max-width: calc(100vw - 24px);
+  margin-bottom: env(safe-area-inset-bottom);
+  line-height: 1.4;
+}
+#ui-toolbar button,
+#ui-edit-bar button[title] {
+  padding: 0 !important;
+  min-width: 44px;
+  min-height: 44px;
+}
+#ui-toolbar button {
+  border: 0;
+  background: transparent;
+}
+#ui-toolbar output {
+  font-size: calc(13px * var(--font-scale));
+  min-width: 38px;
+  text-align: center;
+}
+#ui-toolbar button svg,
+#ui-edit-bar button svg {
+  flex-shrink: 0;
+}
+#ui-drag-handle {
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+#ui-editor-modal {
+  color-scheme: light;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#ui-editor-modal > div > div:first-child {
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#ui-editor-modal > div > div:first-child > div {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+#ui-edit-bar {
+  line-height: 1.4;
+  color-scheme: light;
+}
+#ui-edit-bar > div,
+#ui-edit-bar > div > div {
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+#ui-edit-bar select {
+  min-height: 44px;
+  color: #26333d !important;
+  background: #eef1f3 !important;
+}
+#border-panel label,
+#border-panel span {
+  color: #26333d !important;
+}
+#editor-lines {
+  color: #a0a4bc !important;
+}
+#tab-content,
+#tab-styles {
+  color: #cdd6f4 !important;
+}
+#editor-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.large-type .hero,
+.large-type .bench,
+.large-type .mix-layout,
+.large-type .exercise-layout,
+.large-type .scope-layout,
+.large-type .case-layout,
+.large-type .verdict {
+  grid-template-columns: 1fr;
+}
+.large-type .section-head {
+  align-items: start;
+  flex-direction: column;
+}
+.large-type .case-filters {
+  grid-template-columns: 1fr 1fr;
+}
+.large-type .policy-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.large-type .metrics {
+  gap: 24px;
+}
+.large-type .masthead {
+  align-items: start;
+  flex-wrap: wrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    background: var(--surface);
+    border-color: var(--ink);
+  }
+  button[aria-pressed="true"]:hover {
+    background: var(--ink);
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .primary-link:hover {
+    background: #3e4c45;
+  }
+}
+@media (max-width: 1080px) {
+  .page {
+    width: calc(100% - 48px);
+  }
+  .hero {
+    gap: 32px;
+  }
+  .section-head {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .section-head > p {
+    max-width: 60ch;
+  }
+  .mix-layout,
+  .scope-layout {
+    gap: 32px;
+  }
+  .bench {
+    grid-template-columns: 215px minmax(0, 1fr);
+    gap: 28px;
+  }
+  .case-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .exercise-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .flow-figure {
+    max-width: 780px;
+  }
+  .hero-copy h1 br {
+    display: none;
+  }
+  .intro {
+    max-width: 50ch;
+  }
+  .verdict {
+    gap: 24px;
+  }
+  .verdict strong {
+    font-size: calc(35px * var(--font-scale));
+  }
+  .mix-layout,
+  .exercise-layout,
+  .scope-layout {
+    grid-template-columns: 1fr;
+  }
+  .bench {
+    grid-template-columns: 1fr;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .controls > button {
+    align-self: start;
+    grid-column: 2;
+  }
+  .policy-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .case-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .case-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .page {
+    width: calc(100% - 32px);
+  }
+  .masthead {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 0;
+  }
+  .masthead nav {
+    gap: 24px;
+  }
+  .hero {
+    padding: 32px 0 40px;
+    gap: 28px;
+  }
+  h1 {
+    font-size: calc(60px * var(--font-scale));
+  }
+  h2 {
+    font-size: calc(31px * var(--font-scale));
+  }
+  .intro {
+    font-size: calc(19px * var(--font-scale));
+  }
+  .flow-figure {
+    padding: 16px;
+  }
+  .figure-head {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .verdict {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .verdict > div {
+    border-bottom: 1px solid var(--surface);
+    padding-bottom: 12px;
+  }
+  .verdict strong {
+    font-size: calc(38px * var(--font-scale));
+  }
+  .verdict .status {
+    font-size: calc(28px * var(--font-scale));
+  }
+  .section {
+    padding: 40px 0;
+  }
+  .section-head {
+    margin-bottom: 24px;
+  }
+  .controls {
+    display: flex;
+  }
+  .policy-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .source-row {
+    grid-template-columns: 100px minmax(0, 1fr) 76px;
+    gap: 10px;
+  }
+  .metrics {
+    gap: 20px;
+  }
+  .metrics strong {
+    font-size: calc(28px * var(--font-scale));
+  }
+  .mix-layout,
+  .case-layout {
+    grid-template-columns: 1fr;
+  }
+  .mix-controls {
+    padding-top: 0;
+  }
+  .case-filters {
+    grid-template-columns: 1fr;
+  }
+  .case-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-height: 260px;
+  }
+  .case-detail {
+    padding: 20px;
+  }
+  .exercise-sheet {
+    padding: 16px;
+  }
+  .claim-row {
+    grid-template-columns: minmax(0, 1fr) 42px 68px;
+    gap: 8px;
+  }
+  .claim-status {
+    font-size: calc(12px * var(--font-scale));
+  }
+  .replay-result {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .large-type h1 {
+    font-size: calc(40px * var(--font-scale));
+  }
+  .large-type .policy-list,
+  .large-type .case-filters {
+    grid-template-columns: 1fr;
+  }
+  .large-type .case-options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .large-type .source-row {
+    grid-template-columns: 1fr auto;
+  }
+  .large-type .source-row .track {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .large-type .claim-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .large-type .claim-status {
+    grid-column: 1/-1;
+    text-align: left;
+  }
+  .large-type .sheet-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .large-type .metrics strong {
+    font-size: calc(25px * var(--font-scale));
+  }
+  .large-type #ui-toolbar {
+    gap: 0;
+    padding: 4px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .large-type #ui-toolbar output {
+    min-width: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  body {
+    background: #fff;
+    color: #293431;
+  }
+  .page {
+    width: 100%;
+  }
+  .masthead nav,
+  .hero-actions,
+  .controls,
+  .exercise-controls,
+  #ui-toolbar,
+  #ui-edit-bar,
+  #ui-editor-modal {
+    display: none !important;
+  }
+  .hero,
+  .bench,
+  .mix-layout,
+  .case-layout,
+  .exercise-layout,
+  .scope-layout,
+  .verdict {
+    display: block;
+  }
+  .hero-copy {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .chart-scroll,
+  .table-scroll,
+  .case-options {
+    overflow: visible;
+    max-height: none;
+  }
+  .section {
+    break-inside: avoid;
+  }
+  * {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+.replay-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  font-size: calc(13px * var(--font-scale));
+  color: var(--muted);
+}
+.replay-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#ui-toolbar #size-label {
+  font-size: calc(13px * var(--font-scale));
+}
+
+.chart-scroll svg {
+  --font-scale: 1;
+}
+.verdict > div {
+  min-width: 0;
+}
+.verdict strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .large-type .verdict .status {
+    font-size: calc(24px * var(--font-scale));
+  }
+}
+</style></head>
+<body><a class="skip" href="#workbench">Skip to policy workbench</a><main id="ui-content">
+<div class="page"><header class="masthead"><a class="wordmark" href="#top" aria-label="Specificity Lens home"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M5 7h22M5 16h22M5 25h13" fill="none" stroke="currentColor" stroke-width="3"/><path d="m23 21 5 4-5 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Specificity Lens</a><nav aria-label="Main"><a href="#workbench">Policies</a><a href="#source-mix">Source mix</a><a href="#scope">Study &amp; code</a></nav></header>
+<section class="hero" id="top"><div class="hero-copy"><p class="context">Factual filtering, under a closer look</p><h1>How much<br> can stay?</h1><p class="intro">An answer can get shorter without getting safer. Explore what remains when a calibrated policy removes individual claims.</p><div class="hero-actions"><a class="primary-link" href="#workbench">Explore the results <span aria-hidden="true">↗</span></a><a href="https://proceedings.mlr.press/v235/mohri24a.html">The source paper</a></div><p class="note origin">An independent study of Mohri &amp; Hashimoto’s conformal factuality method.</p></div><figure class="flow-figure"><div class="figure-head"><span>One budget. Two routes.</span><div class="inline-controls"><button id="flow-play" type="button">Replay</button><button id="flow-pause" type="button" disabled>Pause</button></div></div><div class="chart-scroll flow" tabindex="0" role="region" aria-label="Training allocation figure"><svg id="flow-chart" viewBox="0 0 620 420" role="img" aria-labelledby="flow-title flow-desc"><title id="flow-title">Selector and fixed-control training budgets</title><desc id="flow-desc">The selector spends 30 examples choosing a score and 45 calibrating it. Each fixed control uses all 75 examples for calibration. Both are evaluated on the same 75 held-out examples.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#56625b"/></marker></defs><path class="flow-line" d="M73 128H240M330 128H480M73 285H480" fill="none" stroke="#a6b1a7" stroke-width="2" marker-end="url(#arrow)"/><rect x="15" y="62" width="152" height="142" rx="12" fill="#eef1eb"/><text x="35" y="94" class="plot-label">Choose a score</text><text x="35" y="145" class="big-svg">30</text><text x="35" y="176" class="axis">examples for selection</text><rect x="218" y="62" width="152" height="142" rx="12" fill="#f1e3b6"/><text x="238" y="94" class="plot-label">Calibrate</text><text x="238" y="145" class="big-svg">45</text><text x="238" y="176" class="axis">separate examples</text><rect x="15" y="236" width="355" height="100" rx="12" fill="#eef1eb"/><text x="35" y="269" class="plot-label">Fixed raw or rank control</text><text x="35" y="312" class="big-svg">75</text><text x="109" y="307" class="axis">examples for calibration</text><rect x="437" y="62" width="166" height="274" rx="12" fill="#fff" stroke="#a6b1a7"/><text x="458" y="98" class="plot-label">Shared test</text><text x="458" y="156" class="big-svg">75</text><path d="M459 186h120M459 203h97M459 220h109M459 237h69M459 254h102" stroke="#b7c1b5" stroke-width="5"/><text x="458" y="294" class="axis">25 per source</text><text x="15" y="381" class="axis">Released labels used: 465 claims across 75 examples</text><circle id="flow-marker" cx="75" cy="128" r="9" fill="#82620a" visibility="hidden"/></svg></div><figcaption id="flow-status">The held-out labels never choose the score or threshold.</figcaption></figure></section>
+<section class="verdict" aria-label="Primary result"><div><p class="small-label">The proposed selector</p><strong class="status">No improvement</strong><p>All three sources chose raw confidence. The frozen target was missed.</p></div><div><p class="small-label">Content retained</p><strong>85.25<span>%</span></strong><p>85.41% for the stronger fixed raw control</p></div><div><p class="small-label">Difference, in percentage points</p><strong>−0.17</strong><p>95% paired interval: −0.50 to 0.00</p></div></section>
+<div id="load-error" class="error" role="alert" hidden>Evidence could not load. <button id="retry-load" type="button">Retry evidence</button> <a href="data.json">Open the saved JSON</a></div><p id="loading" class="note" role="status">Loading the saved study results…</p>
+<section class="section" id="workbench"><div class="section-head"><div><p class="section-label">01 / Policy workbench</p><h2>A cut line, with consequences.</h2></div><p>Replay nine policies on the same 75 held-out answers. No model calls or new calibration happen here.</p></div><div class="bench"><aside class="controls"><fieldset id="policies"><legend>Filtering policy</legend><div class="policy-list"><label><input id="policy-selector" name="policy" type="radio" value="selector" checked><span>Source selector<small>10 choose + 15 calibrate</small></span></label><label><input id="policy-source_raw" name="policy" type="radio" value="source_raw"><span>Fixed raw<small>25 calibrate per source</small></span></label><label><input id="policy-source_rank" name="policy" type="radio" value="source_rank"><span>Fixed rank<small>25 calibrate per source</small></span></label><label><input id="policy-pooled_raw" name="policy" type="radio" value="pooled_raw"><span>Pooled raw<small>75 calibrate together</small></span></label><label><input id="policy-envelope" name="policy" type="radio" value="envelope"><span>Source envelope<small>Most restrictive raw cutoff</small></span></label><label><input id="policy-all" name="policy" type="radio" value="all"><span>Keep everything<small>Unfiltered baseline</small></span></label></div><details><summary>Three more controls</summary><div class="policy-list"><label><input id="policy-cal_raw" name="policy" type="radio" value="cal_raw"><span>Raw, 15 calibrators</span></label><label><input id="policy-cal_rank" name="policy" type="radio" value="cal_rank"><span>Rank, 15 calibrators</span></label><label><input id="policy-heuristic" name="policy" type="radio" value="heuristic"><span>Raw score &gt; 4.5<small>Uncalibrated heuristic</small></span></label></div></details></fieldset><div><label class="range-label" for="alpha">Nominal error target <output id="alpha-value" for="alpha">20%</output></label><input id="alpha" type="range" min="0" max="6" step="1" value="3" aria-describedby="alpha-help"><div class="range-ends"><span>5%</span><span>40%</span></div><p id="alpha-help" class="note">A calibration target, not a correctness probability for an individual answer.</p></div><button id="reset-policy" type="button">Restore primary setting</button></aside><div class="bench-main"><div class="bench-title"><h3 id="policy-title">Source selector</h3><span id="policy-budget" class="small-label">75 training examples</span></div><div class="metrics" aria-live="polite" aria-atomic="true" id="policy-metrics"><div><span>Content retained</span><strong>85.25%</strong></div><div><span>Answers with output</span><strong>100.0%</strong></div><div><span>Worst-source failure</span><strong>40.0%</strong></div></div><div class="chart-scroll" tabindex="0" role="region" aria-label="Scrollable retention and failure chart"><svg id="tradeoff" viewBox="0 0 750 375" role="img" aria-label="Retained content versus observed output failure"></svg></div><p class="chart-caption">Each point is a saved policy at the selected target. Coincident results share a position. Lower observed failure can come with less retained content or no output.</p><div id="source-bars" class="source-rows"></div><details><summary>Exact policy values and thresholds</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Policy comparison values"><table id="policy-table"><caption>Policies on the fixed held-out split</caption><thead><tr><th scope="col">Policy</th><th scope="col">Retained</th><th scope="col">Failure</th><th scope="col">Nonempty</th><th scope="col">Worst source</th></tr></thead><tbody></tbody></table></div><div class="table-scroll" tabindex="0" role="region" aria-label="Source threshold values"><table id="threshold-table"><caption>Selected policy’s source thresholds</caption><thead><tr><th scope="col">Source</th><th scope="col">Score</th><th scope="col">Strict cutoff</th><th scope="col">Calibrators</th></tr></thead><tbody></tbody></table></div><p class="note">Raw and rank scores have different units. A cutoff is not a probability. “Keep all” and “keep none” represent infinite cutoffs exactly.</p></details><p id="policy-caution" class="caution">A failed answer retains at least one claim labeled unsupported by the released annotations.</p></div></div></section>
+<section class="section" id="source-mix"><div class="section-head"><div><p class="section-label">02 / An application: traffic composition</p><h2>The average moves.<br> The weak source stays.</h2></div><p>Ask what would happen if this saved workload contained more biographies, short answers or math. The filtering policy above stays fixed.</p></div><div class="mix-layout"><div class="mix-diagram"><div class="chart-scroll compact" tabindex="0" role="region" aria-label="Source composition figure"><svg id="mix-triangle" viewBox="0 0 500 390" role="img" aria-label="Source mixture triangle"></svg></div><p class="note">A descriptive reweighting of these same 75 test answers. No new observations or deployment guarantee.</p></div><div class="mix-controls"><div class="preset-row" role="group" aria-label="Source mix presets"><button type="button" data-mix="balanced">Balanced</button><button type="button" data-mix="bio">Mostly biographies</button><button type="button" data-mix="qa">Mostly short answers</button><button type="button" data-mix="math">Mostly math</button></div><div id="mix-sliders"><label for="mix-bio">Biographies <output id="mix-bio-out">33.3%</output></label><input type="range" id="mix-bio" min="0" max="100" value="33.333" step="0.1"><label for="mix-qa">Short answers <output id="mix-qa-out">33.3%</output></label><input type="range" id="mix-qa" min="0" max="100" value="33.333" step="0.1"><label for="mix-math">Math <output id="mix-math-out">33.3%</output></label><input type="range" id="mix-math" min="0" max="100" value="33.333" step="0.1"></div><div id="mix-metrics" class="metrics" aria-live="polite" aria-atomic="true"></div><p id="mix-note" class="note"></p><button id="export-policy" type="button">Download this replay setting</button><p id="export-status" role="status" class="note"></p></div></div></section>
+<section class="section" id="examples"><div class="section-head"><div><p class="section-label">03 / Held-out examples</p><h2>Look underneath the average.</h2></div><p>Anonymous example IDs and derived counts. Source prompts, answers and individual claim labels remain outside this public site.</p></div><button id="load-cases" type="button">Load the 75 example summaries</button><div id="case-loading" role="status" class="note"></div><div id="case-area" hidden><div class="case-filters"><label for="case-source">Source<select id="case-source"><option value="all">All three sources</option><option value="factscore">Biographies</option><option value="nq">Short answers</option><option value="MATH">Math</option></select></label><label for="case-state">Selected policy outcome<select id="case-state"><option value="all">Any outcome</option><option value="failed">Unsupported claim retained</option><option value="clean">Nonempty, no unsupported claim</option><option value="empty">Empty output</option></select></label><label for="case-search">Find an ID<input id="case-search" type="search" placeholder="For example, F26" autocomplete="off"></label><button id="clear-cases" type="button">Clear filters</button></div><p id="case-count" class="note" role="status"></p><div class="case-layout"><div id="case-options" class="case-options" role="group" aria-label="Select a held-out example"></div><article id="case-detail" class="case-detail" aria-live="polite" aria-atomic="true"></article></div></div></section>
+<section class="section" id="exercise"><div class="section-head"><div><p class="section-label">04 / Try the mechanism</p><h2>Confident can still be wrong.</h2></div><p>An authored exercise with fictional release notes. These scores are illustrative and are never passed off as study observations.</p></div><div class="exercise-layout"><div><div class="exercise-sheet"><div class="sheet-heading"><span>Caraway · fictional release notes</span><span id="toy-cut" class="small-label"></span></div><div id="toy-claims" class="claim-list"></div><p id="toy-result" class="caution" role="status"></p></div><details><summary>Reference facts and calibration numbers</summary><p>The fictional reference says Caraway 1.2 shipped on 4 June, added CSV export, supports two workspace roles and keeps audit logs for 30 days. It does not support offline editing.</p><p>Nine authored calibration examples have largest unsupported scores of 0.10, 0.20, 0.30, 0.40, 0.45, 0.50, 0.55, 0.60 and 0.90. At a 20% target, the eighth order statistic is 0.60. Only scores strictly above it remain. These numbers explain the algorithm; they are not an empirical coverage estimate.</p></details></div><div class="exercise-controls"><fieldset><legend>Authored scenario</legend><label><input id="toy-mode-ordinary" type="radio" name="toy-mode" value="ordinary" checked> Ordinary filtering</label><label><input id="toy-mode-mistake" type="radio" name="toy-mode" value="mistake"> A confident mistake</label></fieldset><label for="toy-alpha">Illustrative error target <output id="toy-alpha-out">20%</output><input id="toy-alpha" type="range" min="0" max="4" value="2" step="1"></label><label for="toy-score">Offline-editing claim’s score <output id="toy-score-out">0.55</output><input id="toy-score" type="range" min="0" max="100" step="1" value="55"></label><button id="toy-reveal" type="button" aria-pressed="false">Reveal reference labels</button><button id="toy-reset" type="button">Reset exercise</button><p class="note">The labels can expose an error after filtering; the score alone cannot certify this particular answer.</p></div></div></section>
+<section class="section" id="scope"><div class="section-head"><div><p class="section-label">05 / What was actually checked</p><h2>A narrow replay.<br> A fairer comparison.</h2></div><p>Saved annotations and scores from the authors’ release; an independently implemented mechanism and prespecified extension.</p></div><div class="scope-layout"><div><div class="replay-result"><strong>3 / 3</strong><p>Stored source thresholds matched exactly within 10⁻¹². This checks threshold arithmetic on saved outputs, not the original GPT generation or prose merger.</p></div><div class="chart-scroll compact" tabindex="0" role="region" aria-label="Calibration split figure"><svg id="replay-chart" viewBox="0 0 560 320" role="img" aria-label="Source-native replay factuality across repeated calibration splits"></svg></div><p class="chart-caption">1,000 repeated 25/25 splits for each source and target. Averages over calibration splits differ from the single fixed split above.</p><details><summary>Exact source-replay values</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Source replay values"><table id="replay-table"><caption>Source-native saved-output mechanism replay</caption><thead><tr><th scope="col">Source</th><th scope="col">Target</th><th scope="col">Mean supported outputs</th><th scope="col">Between-split SD</th><th scope="col">Mean removed</th></tr></thead><tbody></tbody></table></div></details></div><div class="scope-notes"><details><summary>The frozen extension and its result</summary><p>The proposal chose raw or within-answer rank scores using ten development examples per source, then calibrated on fifteen different examples. The fixed raw and rank controls each used all twenty-five available training examples per source.</p><p>The selector chose raw for all three sources. Its content advantage was −0.1667 percentage points, with a paired 95% interval of −0.500 to 0.000. It missed the prespecified 3-point gain and every other primary condition. We kept the original split and policy after seeing the result.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Alternative split values"><table id="split-table"><caption>Twenty prespecified alternative splits of the same 150 examples</caption><thead><tr><th scope="col">Split</th><th scope="col">Selector retained</th><th scope="col">Best fixed retained</th><th scope="col">Difference (pp)</th></tr></thead><tbody></tbody></table></div></details><details><summary>When the conformal guarantee applies</summary><p>The paper’s guarantee averages over calibration and test draws under its exchangeability and annotation assumptions. Independent calibration follows development-only score selection. Within-source exchangeability can support a known-source mixture interpretation; it does not establish safety for a particular answer, an arbitrary new source, or this one fixed calibration draw.</p><p>This released slice has fifty examples per source. A hash split does not make the slice representative. Retained claim fraction measures count, not meaning or solved-task utility. No prose merger or fresh model generation was evaluated.</p></details><details><summary>Annotations, empty outputs and audit scope</summary><p>The primary analysis preserves the source code’s literal Y/S label rule, including one padded MATH label. A prespecified trimmed-label sensitivity remains separate. It changes one retained claim label at the primary setting but not the selector’s failed-output counts or retention.</p><p>An empty output has no retained unsupported claim, so its unconditional failure is zero. It also offers no content. Nonempty coverage and undefined selective error stay visible. Unknown sources abstain.</p><p>A separate scalar checker rederived 22,950 held-out outcomes and 102 fitted source settings locally. Public validation recounts numeric artifacts; raw upstream inputs are excluded because the release has no declared license.</p></details><div class="resource-links"><a href="https://github.com/Harsh23Kashyap/specificity-lens">Code &amp; findings</a><a href="https://github.com/tatsu-lab/conformal-factual-lm/tree/6022b4c90c6580f524f123b0cb97bbb61ab621d1">Pinned source release</a><a href="data.json">Evidence JSON</a><a href="figures/primary-comparison.svg">Exportable figure</a></div><p class="note">Full protocol and source-coverage ledger are in the repository. No upstream code was executed or redistributed.</p></div></div></section>
+<footer class="footer"><p>Built by Harsh Kashyap with Codex assistance. Independent work; no affiliation or endorsement by the paper’s authors.</p><p>Saved-output study · 150 examples · 995 claims</p></footer></div></main>
+<div
+  id="ui-edit-bar" role="region" aria-label="Page editing tools"
+  style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    gap: 8px;
+    font-family: &quot;Hanken Grotesk&quot;, sans-serif;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.08),
+      0 4px 12px rgba(0, 0, 0, 0.04);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  "
+>
+  <div
+    style="display: flex; align-items: center; justify-content: space-between"
+  >
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#286348"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+      </svg>
+      <span
+        style="
+          color: #1a2b3d;
+          font-size: calc(13px * var(--font-scale));
+          font-weight: 600;
+        "
+        >Edit Mode</span
+      >
+      <span style="color: #56636a; font-size: calc(12px * var(--font-scale))"
+        >Click any text to edit directly</span
+      >
+    </div>
+    <div style="display: flex; gap: 6px">
+      <button
+        onclick="openSourceEditor()"
+        style="
+          padding: 5px 12px;
+          border-radius: 6px;
+          border: 1px solid #e5e7eb;
+          font-size: calc(12px * var(--font-scale));
+          font-weight: 600;
+          cursor: pointer;
+          background: #ffffff;
+          color: #374151;
+        "
+      >
+        Source
+      </button>
+      <button
+        onclick="saveEdits()"
+        style="
+          padding: 5px 12px;
+          border-radius: 6px;
+          border: none;
+          font-size: calc(12px * var(--font-scale));
+          font-weight: 600;
+          cursor: pointer;
+          background: #286348;
+          color: #ffffff;
+        "
+      >
+        Save
+      </button>
+      <button
+        onclick="downloadEdits()"
+        style="
+          padding: 5px 12px;
+          border-radius: 6px;
+          border: none;
+          font-size: calc(12px * var(--font-scale));
+          font-weight: 600;
+          cursor: pointer;
+          background: #286348;
+          color: #ffffff;
+        "
+      >
+        Download
+      </button>
+      <button
+        onclick="cancelEdits()"
+        style="
+          padding: 5px 12px;
+          border-radius: 6px;
+          border: 1px solid #e5e7eb;
+          font-size: calc(12px * var(--font-scale));
+          font-weight: 600;
+          cursor: pointer;
+          background: #ffffff;
+          color: #374151;
+        "
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap">
+    <button
+      onclick="document.execCommand('undo')"
+      title="Undo"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Undo">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M3 7v6h6" />
+        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('redo')"
+      title="Redo"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Redo">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M21 7v6h-6" />
+        <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13" />
+      </svg>
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="document.execCommand('bold')"
+      title="Bold"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-weight: 600;
+        font-size: calc(14px * var(--font-scale));
+      "
+     aria-label="Bold">
+      B
+    </button>
+    <button
+      onclick="document.execCommand('italic')"
+      title="Italic"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-style: italic;
+        font-size: calc(14px * var(--font-scale));
+        font-family: serif;
+      "
+     aria-label="Italic">
+      I
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="changeFontSize(-2)"
+      title="Decrease font size (selected text)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(11px * var(--font-scale));
+        font-weight: 600;
+      "
+     aria-label="Decrease font size (selected text)">
+      A-
+    </button>
+    <button
+      onclick="changeFontSize(2)"
+      title="Increase font size (selected text)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(16px * var(--font-scale));
+        font-weight: 600;
+      "
+     aria-label="Increase font size (selected text)">
+      A+
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="document.execCommand('justifyLeft')"
+      title="Align left"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Align left">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <path d="M3 6h18M3 12h12M3 18h16" />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('justifyCenter')"
+      title="Align center"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Align center">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <path d="M3 6h18M6 12h12M4 18h16" />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('justifyRight')"
+      title="Align right"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Align right">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <path d="M3 6h18M9 12h12M5 18h16" />
+      </svg>
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <div style="position: relative; display: inline-block">
+      <button
+        onclick="togglePanel('text-color-panel')"
+        title="Text color"
+        style="
+          width: 28px;
+          height: 28px;
+          border: none;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.04);
+          cursor: pointer;
+          color: #374151;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap: 1px;
+        "
+       aria-label="Text color">
+        <span
+          style="
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            line-height: 1;
+          "
+          >A</span
+        >
+        <div
+          style="
+            width: 14px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff3b30, #286348, #286348);
+            border-radius: 1px;
+          "
+        ></div>
+      </button>
+      <div
+        id="text-color-panel"
+        style="
+          display: none;
+          position: absolute;
+          top: 32px;
+          left: 0;
+          background: #ffffff;
+          border-radius: 8px;
+          padding: 8px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          z-index: 10001;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 4px;
+        "
+      >
+        <button
+          onclick="applyColor('#1A2B3D')"
+          aria-label="Text color #1A2B3D"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #1a2b3d;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#286348')"
+          aria-label="Text color #286348"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #286348;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#286348')"
+          aria-label="Text color #286348"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #286348;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#FF9500')"
+          aria-label="Text color #FF9500"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #ff9500;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#FF3B30')"
+          aria-label="Text color #FF3B30"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #ff3b30;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#AF52DE')"
+          aria-label="Text color #AF52DE"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #af52de;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#6B7B8D')"
+          aria-label="Text color #6B7B8D"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #56636a;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyColor('#FFFFFF')"
+          aria-label="Text color #FFFFFF"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #555;
+            background: #ffffff;
+            cursor: pointer;
+          "
+        ></button>
+      </div>
+    </div>
+    <div style="position: relative; display: inline-block">
+      <button
+        onclick="togglePanel('bg-color-panel')"
+        title="Background color"
+        style="
+          width: 28px;
+          height: 28px;
+          border: none;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.04);
+          cursor: pointer;
+          color: #374151;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+       aria-label="Background color">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M3 9h18" />
+        </svg>
+      </button>
+      <div
+        id="bg-color-panel"
+        style="
+          display: none;
+          position: absolute;
+          top: 32px;
+          left: 0;
+          background: #ffffff;
+          border-radius: 8px;
+          padding: 8px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+          z-index: 10001;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 4px;
+        "
+      >
+        <button
+          onclick="applyBgColor('#E8F4FD')"
+          aria-label="Background color #E8F4FD"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #286348;
+            background: #e8f4fd;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#E8FFF5')"
+          aria-label="Background color #E8FFF5"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #286348;
+            background: #e8fff5;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#FFF8E1')"
+          aria-label="Background color #FFF8E1"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ff9500;
+            background: #fff8e1;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#FFF0F1')"
+          aria-label="Background color #FFF0F1"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ff3b30;
+            background: #fff0f1;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#F3EEFF')"
+          aria-label="Background color #F3EEFF"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #af52de;
+            background: #f3eeff;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#F5F6F8')"
+          aria-label="Background color #F5F6F8"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #9ca3af;
+            background: #f5f6f8;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('#FFFFFF')"
+          aria-label="Background color #FFFFFF"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #d1d5db;
+            background: #ffffff;
+            cursor: pointer;
+          "
+        ></button>
+        <button
+          onclick="applyBgColor('transparent')"
+          aria-label="Background color transparent"
+          style="
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #555;
+            background: repeating-conic-gradient(
+                #555 0% 25%,
+                transparent 0% 50%
+              )
+              50%/8px 8px;
+            cursor: pointer;
+          "
+          title="None"
+        ></button>
+      </div>
+    </div>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <select
+      onchange="applyFont(this.value);this.selectedIndex=0;"
+      aria-label="Font family"
+      style="
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #cdd6f4;
+        font-size: calc(12px * var(--font-scale));
+        padding: 0 8px;
+        cursor: pointer;
+        outline: none;
+      "
+    >
+      <option value="" disabled selected>Font</option>
+      <option value="'Helvetica Neue',Helvetica,Arial,sans-serif">
+        System
+      </option>
+      <option value="'SF Mono',SFMono-Regular,Menlo,monospace">Mono</option>
+      <option value="Georgia,'Times New Roman',serif">Serif</option>
+    </select>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <div style="position: relative; display: inline-block">
+      <button
+        onclick="togglePanel('badge-panel')"
+        title="Insert badge"
+        style="
+          height: 28px;
+          border: none;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.04);
+          cursor: pointer;
+          color: #374151;
+          padding: 0 8px;
+          font-size: calc(11px * var(--font-scale));
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        "
+       aria-label="Insert badge">
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <path d="M12 5v14M5 12h14" /></svg
+        >Badge
+      </button>
+      <div
+        id="badge-panel"
+        style="
+          display: none;
+          position: absolute;
+          top: 32px;
+          left: 0;
+          background: #ffffff;
+          border-radius: 8px;
+          padding: 8px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+          z-index: 10001;
+          flex-direction: column;
+          gap: 4px;
+          min-width: 120px;
+        "
+      >
+        <button
+          onclick="insertBadge('NEW','#286348')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #286348;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          NEW
+        </button>
+        <button
+          onclick="insertBadge('WIP','#1A2B3D')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #1a2b3d;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          WIP
+        </button>
+        <button
+          onclick="insertBadge('DONE','#286348')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #286348;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          DONE
+        </button>
+        <button
+          onclick="insertBadge('CRITICAL','#FF3B30')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #ff3b30;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          CRITICAL
+        </button>
+        <button
+          onclick="insertBadge('REVIEW','#AF52DE')"
+          style="
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            background: #af52de;
+            color: #fff;
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 600;
+          "
+        >
+          REVIEW
+        </button>
+      </div>
+    </div>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="duplicateBlock()"
+      title="Duplicate block"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Duplicate block">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <rect x="9" y="9" width="13" height="13" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </svg>
+    </button>
+    <button
+      onclick="deleteBlock()"
+      title="Delete block"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        cursor: pointer;
+        color: #ff6b6b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Delete block">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path
+          d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+        />
+      </svg>
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <div style="position: relative; display: inline-block">
+      <button
+        onclick="togglePanel('border-panel')"
+        title="Border &amp; radius"
+        style="
+          height: 28px;
+          border: none;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.04);
+          cursor: pointer;
+          color: #374151;
+          padding: 0 8px;
+          font-size: calc(11px * var(--font-scale));
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        "
+       aria-label="Border &amp; radius">
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="4" /></svg
+        >Border
+      </button>
+      <div
+        id="border-panel"
+        style="
+          display: none;
+          position: absolute;
+          top: 32px;
+          right: 0;
+          background: #ffffff;
+          border-radius: 8px;
+          padding: 12px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+          z-index: 10001;
+          flex-direction: column;
+          gap: 8px;
+          min-width: 180px;
+        "
+      >
+        <label
+          style="
+            color: #cdd6f4;
+            font-size: calc(11px * var(--font-scale));
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          "
+          >Border
+          <input
+            type="range"
+            min="0"
+            max="4"
+            value="0"
+            oninput="adjustBorder('width',this.value);this.nextElementSibling.textContent=this.value+'px'"
+            style="flex: 1; accent-color: #89b4fa"
+          /><span
+            style="
+              color: #aeb8ce;
+              font-size: calc(11px * var(--font-scale));
+              min-width: 24px;
+            "
+            >0px</span
+          ></label
+        >
+        <label
+          style="
+            color: #cdd6f4;
+            font-size: calc(11px * var(--font-scale));
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          "
+          >Radius
+          <input
+            type="range"
+            min="0"
+            max="20"
+            value="0"
+            oninput="adjustBorder('radius',this.value);this.nextElementSibling.textContent=this.value+'px'"
+            style="flex: 1; accent-color: #89b4fa"
+          /><span
+            style="
+              color: #aeb8ce;
+              font-size: calc(11px * var(--font-scale));
+              min-width: 24px;
+            "
+            >0px</span
+          ></label
+        >
+        <div style="display: flex; gap: 4px; margin-top: 4px">
+          <button
+            onclick="adjustBorder('color','#1A2B3D')"
+            aria-label="Border color #1A2B3D"
+            style="
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              border: none;
+              background: #1a2b3d;
+              cursor: pointer;
+            "
+          ></button>
+          <button
+            onclick="adjustBorder('color','#286348')"
+            aria-label="Border color #286348"
+            style="
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              border: none;
+              background: #286348;
+              cursor: pointer;
+            "
+          ></button>
+          <button
+            onclick="adjustBorder('color','#D1D5DB')"
+            aria-label="Border color #D1D5DB"
+            style="
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              border: none;
+              background: #d1d5db;
+              cursor: pointer;
+            "
+          ></button>
+          <button
+            onclick="adjustBorder('color','#FF3B30')"
+            aria-label="Border color #FF3B30"
+            style="
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              border: none;
+              background: #ff3b30;
+              cursor: pointer;
+            "
+          ></button>
+        </div>
+      </div>
+    </div>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="document.execCommand('underline')"
+      title="Underline (Ctrl+U)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(14px * var(--font-scale));
+        text-decoration: underline;
+        font-weight: 600;
+      "
+     aria-label="Underline (Ctrl+U)">
+      U
+    </button>
+    <button
+      onclick="document.execCommand('strikethrough')"
+      title="Strikethrough"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(14px * var(--font-scale));
+        text-decoration: line-through;
+        font-weight: 600;
+      "
+     aria-label="Strikethrough">
+      S
+    </button>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <select
+      onchange="applyHeading(this.value);this.selectedIndex=0;"
+      aria-label="Heading level" title="Heading level"
+      style="
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #cdd6f4;
+        font-size: calc(12px * var(--font-scale));
+        padding: 0 8px;
+        cursor: pointer;
+        outline: none;
+      "
+    >
+      <option value="" disabled selected>H</option>
+      <option value="p">Paragraph</option>
+      <option value="h1">H1</option>
+      <option value="h2">H2</option>
+      <option value="h3">H3</option>
+      <option value="h4">H4</option>
+    </select>
+    <div
+      style="
+        width: 1px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        margin: 0 4px;
+      "
+    ></div>
+    <button
+      onclick="insertLink()"
+      title="Insert link (Ctrl+K)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Insert link (Ctrl+K)">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path
+          d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+        />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('insertUnorderedList')"
+      title="Bullet list"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Bullet list">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <line x1="9" y1="6" x2="20" y2="6" />
+        <line x1="9" y1="12" x2="20" y2="12" />
+        <line x1="9" y1="18" x2="20" y2="18" />
+        <circle cx="4" cy="6" r="1.5" fill="currentColor" />
+        <circle cx="4" cy="12" r="1.5" fill="currentColor" />
+        <circle cx="4" cy="18" r="1.5" fill="currentColor" />
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('insertOrderedList')"
+      title="Numbered list"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+     aria-label="Numbered list">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <line x1="10" y1="6" x2="20" y2="6" />
+        <line x1="10" y1="12" x2="20" y2="12" />
+        <line x1="10" y1="18" x2="20" y2="18" />
+        <text
+          x="2"
+          y="8"
+          font-size="7"
+          fill="currentColor"
+          stroke="none"
+          font-weight="700"
+        >
+          1
+        </text>
+        <text
+          x="2"
+          y="14"
+          font-size="7"
+          fill="currentColor"
+          stroke="none"
+          font-weight="700"
+        >
+          2
+        </text>
+        <text
+          x="2"
+          y="20"
+          font-size="7"
+          fill="currentColor"
+          stroke="none"
+          font-weight="700"
+        >
+          3
+        </text>
+      </svg>
+    </button>
+    <button
+      onclick="document.execCommand('insertHTML',false,'<hr style=&quot;border:none;border-top:2px solid #E5E7EB;margin:16px 0;&quot;>')"
+      title="Insert divider"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <path d="M3 12h18" />
+      </svg>
+    </button>
+    <button
+      onclick="cycleTextTransform()"
+      title="Text transform (UPPER / lower / Capitalize)"
+      style="
+        width: 28px;
+        height: 28px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        color: #374151;
+        font-size: calc(12px * var(--font-scale));
+        font-weight: 600;
+      "
+     aria-label="Text transform (UPPER / lower / Capitalize)">
+      Aa
+    </button>
+  </div>
+</div>
+<dialog
+  id="ui-editor-modal"
+  aria-label="Edit page source"
+  style="
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    font-family: &quot;Hanken Grotesk&quot;, sans-serif;
+  "
+>
+  <div
+    style="
+      position: absolute;
+      inset: 16px;
+      background: #1e1e2e;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    "
+  >
+    <div
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: #181825;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      "
+    >
+      <div style="display: flex; gap: 2px">
+        <button
+          onclick="switchEditorTab('content')"
+          id="tab-content" aria-pressed="true"
+          style="
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            color: #cdd6f4;
+          "
+        >
+          Content
+        </button>
+        <button
+          onclick="switchEditorTab('styles')"
+          id="tab-styles" aria-pressed="false"
+          style="
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: #aeb8ce;
+          "
+        >
+          Styles
+        </button>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button
+          onclick="saveSource()"
+          style="
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            cursor: pointer;
+            background: #a6e3a1;
+            color: #1e1e2e;
+          "
+        >
+          Apply
+        </button>
+        <button
+          onclick="closeSourceEditor()"
+          style="
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: calc(13px * var(--font-scale));
+            font-weight: 600;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            color: #cdd6f4;
+          "
+        >
+          Back
+        </button>
+      </div>
+    </div>
+    <div style="flex: 1; position: relative; overflow: hidden">
+      <p id="editor-help">Tab inserts two spaces. Shift+Tab returns to the source controls. Command or Control+Enter applies changes.</p>
+      <textarea
+        id="editor-area" aria-describedby="editor-help"
+        aria-label="Page source"
+        spellcheck="false"
+        style="
+          width: 100%;
+          height: 100%;
+          resize: none;
+          border: none;
+          outline: none;
+          padding: 16px 16px 16px 56px;
+          font-family:
+            &quot;SF Mono&quot;, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: calc(13px * var(--font-scale));
+          line-height: 1.6;
+          background: #1e1e2e;
+          color: #cdd6f4;
+          tab-size: 2;
+          white-space: pre;
+          overflow: auto;
+          box-sizing: border-box;
+        "
+      ></textarea>
+      <div
+        id="editor-lines"
+        aria-hidden="true"
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 44px;
+          height: 100%;
+          padding: 16px 8px 16px 0;
+          text-align: right;
+          font-family:
+            &quot;SF Mono&quot;, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: calc(13px * var(--font-scale));
+          line-height: 1.6;
+          color: #45475a;
+          pointer-events: none;
+          overflow: hidden;
+          background: #181825;
+          border-right: 1px solid rgba(255, 255, 255, 0.05);
+          user-select: none;
+        "
+      ></div>
+    </div>
+  </div>
+</dialog>
+<div
+  id="ui-toolbar"
+  role="region"
+  aria-label="Page tools"
+  style="
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: #fff;
+    color: #263641;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 4px 6px;
+    border-radius: 100px;
+    font-family: &quot;Hanken Grotesk&quot;, sans-serif;
+    user-select: none;
+    cursor: grab;
+    touch-action: none;
+    transition:
+      bottom 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      top 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      left 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      right 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  "
+>
+  <button
+    onclick="adjSize(-0.1)"
+    style="
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    "
+    title="Smaller text"
+   aria-label="Smaller text">
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    >
+      <path d="M5 12h14" />
+    </svg>
+  </button>
+  <span
+    id="size-label"
+    style="
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 600;
+      min-width: 32px;
+      text-align: center;
+      opacity: 1;
+      pointer-events: none;
+    "
+    >100%</span
+  >
+  <button
+    onclick="adjSize(0.1)"
+    style="
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    "
+    title="Larger text"
+   aria-label="Larger text">
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  </button>
+  <div
+    style="
+      width: 1px;
+      height: 16px;
+      background: currentColor;
+      opacity: 0.15;
+      margin: 0 2px;
+    "
+  ></div>
+  <button
+    onclick="openEditor()"
+    id="edit-btn"
+    style="
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    "
+    title="Edit page (Ctrl+E)"
+   aria-label="Edit page (Ctrl+E)">
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+    </svg>
+  </button>
+  <div
+    style="
+      width: 1px;
+      height: 16px;
+      background: currentColor;
+      opacity: 0.15;
+      margin: 0 2px;
+    "
+  ></div>
+  <div
+    style="
+      padding: 0 4px;
+      cursor: grab;
+      opacity: 0.3;
+      display: flex;
+      align-items: center;
+    "
+    title="Drag to reposition"
+  >
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="6" cy="6" r="2" />
+      <circle cx="14" cy="6" r="2" />
+      <circle cx="6" cy="14" r="2" />
+      <circle cx="14" cy="14" r="2" />
+      <circle cx="6" cy="22" r="2" />
+      <circle cx="14" cy="22" r="2" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  let fs = parseFloat(localStorage.getItem("ui-font-scale") || "1");
+  document.documentElement.style.setProperty("--font-scale", fs);
+  document.getElementById("size-label").textContent =
+    Math.round(fs * 100) + "%";
+
+  function adjSize(d) {
+    fs = Math.max(0.5, Math.min(2.5, +(fs + d).toFixed(1)));
+    document.documentElement.style.setProperty("--font-scale", fs);
+    document.getElementById("size-label").textContent =
+      Math.round(fs * 100) + "%";
+    localStorage.setItem("ui-font-scale", fs);
+    document.dispatchEvent(new Event("ui-font-scale"));
+  }
+
+  (function () {
+    const el = document.getElementById("ui-toolbar");
+    let dragging = false,
+      startX,
+      startY,
+      elX,
+      elY;
+    const M = 16;
+    const saved = JSON.parse(localStorage.getItem("ui-toolbar-pos") || "null");
+    if (saved) applyPos(saved);
+    function applyPos(p) {
+      el.style.transition = "none";
+      el.style.top = p.top != null ? p.top + "px" : "auto";
+      el.style.bottom = p.bottom != null ? p.bottom + "px" : "auto";
+      el.style.left = p.left != null ? p.left + "px" : "auto";
+      el.style.right = p.right != null ? p.right + "px" : "auto";
+      void el.offsetHeight;
+      el.style.transition = "";
+    }
+    function snapToCorner() {
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2,
+        cy = r.top + r.height / 2;
+      const pos = {};
+      if (cy < innerHeight / 2) {
+        pos.top = M;
+        pos.bottom = null;
+      } else {
+        pos.bottom = M;
+        pos.top = null;
+      }
+      if (cx < innerWidth / 2) {
+        pos.left = M;
+        pos.right = null;
+      } else {
+        pos.right = M;
+        pos.left = null;
+      }
+      el.style.transition =
+        "top 0.3s cubic-bezier(0.25,0.46,0.45,0.94), right 0.3s cubic-bezier(0.25,0.46,0.45,0.94), bottom 0.3s cubic-bezier(0.25,0.46,0.45,0.94), left 0.3s cubic-bezier(0.25,0.46,0.45,0.94)";
+      applyPos(pos);
+      localStorage.setItem("ui-toolbar-pos", JSON.stringify(pos));
+    }
+    el.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button")) return;
+      dragging = true;
+      el.style.cursor = "grabbing";
+      el.style.transition = "none";
+      const r = el.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      elX = r.left;
+      elY = r.top;
+      el.setPointerCapture(e.pointerId);
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      el.style.top = elY + e.clientY - startY + "px";
+      el.style.bottom = "auto";
+      el.style.left = elX + e.clientX - startX + "px";
+      el.style.right = "auto";
+    });
+    window.addEventListener("pointerup", function () {
+      if (!dragging) return;
+      dragging = false;
+      el.style.cursor = "grab";
+      snapToCorner();
+    });
+  })();
+
+  let isEditing = false,
+    editSnapshot = "",
+    editStylesSnapshot = "",
+    editControls = [],
+    lastFocusedBlock = null;
+
+  function restoreEditControls(disable = false) {
+    for (const state of editControls) {
+      const control = document.getElementById(state.id);
+      if (!control) continue;
+      control.value = state.value;
+      if (state.checked !== undefined) control.checked = state.checked;
+      control.disabled = disable || state.disabled;
+    }
+  }
+
+  function openEditor() {
+    if (isEditing) {
+      cancelEdits();
+      return;
+    }
+    isEditing = true;
+    const content = document.getElementById("ui-content");
+    editSnapshot = content.innerHTML;
+    editStylesSnapshot = document.getElementById("ui-page-styles").textContent;
+    editControls = [...content.querySelectorAll("input, select, textarea")].map(
+      (control) => ({
+        id: control.id,
+        value: control.value,
+        checked: control.checked,
+        disabled: control.disabled,
+      }),
+    );
+    restoreEditControls(true);
+    content.contentEditable = "true";
+    content.style.outline = "2px dashed rgba(166,227,161,0.3)";
+    content.style.outlineOffset = "-2px";
+    document.getElementById("ui-edit-bar").style.display = "flex";
+    document.getElementById("edit-btn").style.background =
+      "rgba(166,227,161,0.2)";
+    content.addEventListener("click", trackFocusedBlock);
+  }
+
+  function trackFocusedBlock(e) {
+    lastFocusedBlock = e.target.closest(
+      "div,section,article,li,tr,p,h1,h2,h3,h4,h5,h6",
+    );
+  }
+
+  function saveEdits() {
+    restoreEditControls();
+    const content = document.getElementById("ui-content");
+    content.contentEditable = "false";
+    content.style.outline = "";
+    content.style.outlineOffset = "";
+    content.removeEventListener("click", trackFocusedBlock);
+    document.getElementById("ui-edit-bar").style.display = "none";
+    document.getElementById("edit-btn").style.background = "transparent";
+    editSnapshot = "";
+    isEditing = false;
+    document.dispatchEvent(new Event("ui-content-restored"));
+    document.getElementById("edit-btn").focus({ preventScroll: true });
+  }
+
+  function cancelEdits() {
+    const content = document.getElementById("ui-content");
+    content.innerHTML = editSnapshot;
+    document.getElementById("ui-page-styles").textContent = editStylesSnapshot;
+    restoreEditControls();
+    content.contentEditable = "false";
+    content.style.outline = "";
+    content.style.outlineOffset = "";
+    content.removeEventListener("click", trackFocusedBlock);
+    document.getElementById("ui-edit-bar").style.display = "none";
+    document.getElementById("edit-btn").style.background = "transparent";
+    isEditing = false;
+    document.dispatchEvent(new Event("ui-content-restored"));
+    document.getElementById("edit-btn").focus({ preventScroll: true });
+  }
+
+  function downloadEdits() {
+    const content = document.getElementById("ui-content");
+    const styleEl = document.getElementById("ui-page-styles");
+    const html =
+      '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' +
+      document.title +
+      '</title>\n<style id="ui-page-styles">\n' +
+      (styleEl ? styleEl.textContent : "") +
+      "\n</style>\n</head>\n<body>\n" +
+      content.innerHTML +
+      "\n</body>\n</html>";
+    const blob = new Blob([html], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download =
+      (document.title || "page").replace(/[^a-z0-9-]/gi, "-").toLowerCase() +
+      ".html";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function togglePanel(id) {
+    const panel = document.getElementById(id);
+    const visible = panel.style.display !== "none";
+    document
+      .querySelectorAll('#ui-edit-bar [id$="-panel"]')
+      .forEach((p) => (p.style.display = "none"));
+    if (!visible)
+      panel.style.display =
+        id === "badge-panel" || id === "border-panel" ? "flex" : "grid";
+  }
+  document.addEventListener("click", (e) => {
+    if (
+      !e.target.closest('[id$="-panel"]') &&
+      !e.target.closest('[onclick*="togglePanel"]')
+    )
+      document
+        .querySelectorAll('#ui-edit-bar [id$="-panel"]')
+        .forEach((p) => (p.style.display = "none"));
+  });
+
+  function applyColor(hex) {
+    document.execCommand("foreColor", false, hex);
+    togglePanel("text-color-panel");
+  }
+  function applyBgColor(hex) {
+    document.execCommand("hiliteColor", false, hex);
+    togglePanel("bg-color-panel");
+  }
+  function applyFont(family) {
+    document.execCommand("fontName", false, family);
+  }
+  function applyHeading(tag) {
+    document.execCommand("formatBlock", false, "<" + tag + ">");
+  }
+
+  function insertLink() {
+    const url = prompt("Enter URL:");
+    if (url) document.execCommand("createLink", false, url);
+  }
+
+  function cycleTextTransform() {
+    const sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) return;
+    const text = sel.toString();
+    let transformed;
+    if (text === text.toLowerCase()) transformed = text.toUpperCase();
+    else if (text === text.toUpperCase())
+      transformed = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+    else transformed = text.toLowerCase();
+    document.execCommand("insertText", false, transformed);
+  }
+
+  function changeFontSize(delta) {
+    const sel = window.getSelection();
+    if (!sel.rangeCount || sel.isCollapsed) return;
+    try {
+      const range = sel.getRangeAt(0);
+      const span = document.createElement("span");
+      const parent = sel.anchorNode.parentElement;
+      const current = parseFloat(getComputedStyle(parent).fontSize) || 16;
+      span.style.fontSize = Math.max(8, Math.min(120, current + delta)) + "px";
+      range.surroundContents(span);
+    } catch (e) {
+      // Fallback for cross-element selections: use execCommand fontSize
+      const size = delta > 0 ? "5" : "2";
+      document.execCommand("fontSize", false, size);
+    }
+  }
+
+  function insertBadge(text, color) {
+    const html =
+      '<span style="display:inline-block;font-size:calc(14px * var(--font-scale));font-weight:600;text-transform:uppercase;letter-spacing:0.08em;padding:2px 8px;border-radius:100px;background:' +
+      color +
+      ';color:#FFFFFF;">' +
+      text +
+      "</span>&nbsp;";
+    document.execCommand("insertHTML", false, html);
+    togglePanel("badge-panel");
+  }
+
+  function duplicateBlock() {
+    const block =
+      lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+    if (block && block.closest("#ui-content")) {
+      const clone = block.cloneNode(true);
+      block.parentNode.insertBefore(clone, block.nextSibling);
+    }
+  }
+
+  let deletedBlock = null;
+  function deleteBlock() {
+    const block =
+      lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+    if (
+      block &&
+      block.closest("#ui-content") &&
+      block !== document.getElementById("ui-content")
+    ) {
+      deletedBlock = {
+        el: block.cloneNode(true),
+        parent: block.parentNode,
+        next: block.nextSibling,
+      };
+      block.remove();
+    }
+  }
+
+  let borderTarget = null;
+  document
+    .getElementById("ui-content")
+    ?.addEventListener("click", function (e) {
+      if (isEditing)
+        borderTarget = e.target.closest(
+          "div,section,article,span,p,h1,h2,h3,h4,h5,h6,table,li",
+        );
+    });
+  function adjustBorder(prop, value) {
+    const el = borderTarget || lastFocusedBlock;
+    if (!el) return;
+    if (prop === "width")
+      el.style.border =
+        value + "px solid " + (el.style.borderColor || "#D1D5DB");
+    if (prop === "radius") el.style.borderRadius = value + "px";
+    if (prop === "color") el.style.borderColor = value;
+  }
+
+  let editorTab = "content",
+    editorContentCache = "",
+    editorStylesCache = "";
+
+  function openSourceEditor() {
+    const content = document.getElementById("ui-content");
+    const styleEl = document.getElementById("ui-page-styles");
+    editorContentCache = content.innerHTML;
+    editorStylesCache = styleEl ? styleEl.textContent : "";
+    editorTab = "content";
+    document.getElementById("editor-area").value = editorContentCache;
+    updateEditorTabs();
+    updateLineNumbers();
+    const modal = document.getElementById("ui-editor-modal");
+    modal.style.display = "block";
+    modal.showModal();
+    document.getElementById("editor-area").focus();
+  }
+  function closeSourceEditor() {
+    const modal = document.getElementById("ui-editor-modal");
+    modal.close();
+    modal.style.display = "none";
+  }
+  function switchEditorTab(tab) {
+    const area = document.getElementById("editor-area");
+    if (editorTab === "content") editorContentCache = area.value;
+    else editorStylesCache = area.value;
+    editorTab = tab;
+    area.value = tab === "content" ? editorContentCache : editorStylesCache;
+    updateEditorTabs();
+    updateLineNumbers();
+  }
+  function updateEditorTabs() {
+    document.getElementById("tab-content").setAttribute("aria-pressed", String(editorTab === "content"));
+    document.getElementById("tab-styles").setAttribute("aria-pressed", String(editorTab === "styles"));
+    document.getElementById("tab-content").style.background =
+      editorTab === "content" ? "rgba(255,255,255,0.1)" : "transparent";
+    document.getElementById("tab-content").style.color =
+      editorTab === "content" ? "#CDD6F4" : "#AEB8CE";
+    document.getElementById("tab-styles").style.background =
+      editorTab === "styles" ? "rgba(255,255,255,0.1)" : "transparent";
+    document.getElementById("tab-styles").style.color =
+      editorTab === "styles" ? "#CDD6F4" : "#AEB8CE";
+  }
+  function updateLineNumbers() {
+    const area = document.getElementById("editor-area");
+    document.getElementById("editor-lines").innerHTML = Array.from(
+      { length: area.value.split("\n").length },
+      (_, i) => i + 1,
+    ).join("<br>");
+  }
+  function saveSource() {
+    const area = document.getElementById("editor-area");
+    if (editorTab === "content") editorContentCache = area.value;
+    else editorStylesCache = area.value;
+    document.getElementById("ui-content").innerHTML = editorContentCache;
+    const styleEl = document.getElementById("ui-page-styles");
+    if (styleEl) styleEl.textContent = editorStylesCache;
+    restoreEditControls(isEditing);
+    closeSourceEditor();
+  }
+  document
+    .getElementById("editor-area")
+    .addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        saveSource();
+        return;
+      }
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault();
+        const s = this.selectionStart;
+        this.value =
+          this.value.substring(0, s) +
+          "  " +
+          this.value.substring(this.selectionEnd);
+        this.selectionStart = this.selectionEnd = s + 2;
+        updateLineNumbers();
+      }
+    });
+  document
+    .getElementById("editor-area")
+    .addEventListener("input", updateLineNumbers);
+  document
+    .getElementById("editor-area")
+    .addEventListener("scroll", function () {
+      document.getElementById("editor-lines").scrollTop = this.scrollTop;
+    });
+</script>
+<script>
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
+      e.preventDefault();
+      openEditor();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === "0") {
+      e.preventDefault();
+      fs = 1;
+      adjSize(0);
+    }
+    if (e.key === "Escape") {
+      if (document.getElementById("ui-editor-modal").style.display !== "none")
+        closeSourceEditor();
+      else if (isEditing) cancelEdits();
+    }
+  });
+  document.querySelectorAll("pre[data-copy]").forEach((pre) => {
+    const copy = document.createElement("button");
+    copy.textContent = "Copy";
+    copy.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(
+        pre.querySelector("code")?.textContent || pre.textContent,
+      );
+      copy.textContent = "Copied";
+      setTimeout(() => {
+        copy.textContent = "Copy";
+      }, 1500);
+    });
+    pre.before(copy);
+  });
+</script>
+<script type="module" src="app.mjs"></script></body></html>
