@@ -27,10 +27,14 @@ Axe-core scans cover the initial loaded application, expanded disclosures, enlar
 
 Measured text contrast on the main background: ink 12.277:1, muted 6.075:1 and accent 5.407:1. White on ink is 12.885:1. Charts use labels, shape/line patterns and exact tables rather than color alone. Failure and empty output are explicitly different states. The source score and nominal target are never labeled as an individual-answer correctness probability.
 
+Native Save was followed by a successful policy change and reset. The actual HTML download was inspected: it includes this page’s stylesheet and rendered count-level content, with no scripts. It is a static snapshot; interactive replay and the relative font files are not bundled.
+
 The primary evidence-request error fixture disables evidence-dependent controls, exposes retry and a saved JSON link, and leaves the authored exercise usable. The error is local development behavior, not a production incident. Keyboard users receive focus outlines and native controls. Replay is finite and stops on pause, completion, offscreen, hidden tab or reduced-motion preference. No background inference, endless animation loop or paid service is used.
 
 ## Visual and prose pass
 
 The page has one main policy chart, a separate source-mixture triangle, compact source failure bars, a training-allocation figure, a source-native repeated-calibration plot and exportable scientific figures. Tables and method details stay available through disclosures. A separate rendered review caught an ambiguous failure-axis label and a target label under the floating toolbar. The axis now says “Average output failure,” distinct from the worst-source metric, and the target label sits at the rule’s left edge. “Released labels used” clarifies that no fresh annotation work was claimed. The site presents the failed extension target immediately, labels the fictional exercise and distinguishes reweighting from new evidence. New application code was formatted for reading; scientific frozen files were left byte-for-byte intact. No random spacing, fabricated success, invented work duration or imitation of a professor’s website was added.
+
+The first official PageSpeed report scored 98 for mobile performance and 100 for desktop, with all three other categories at 100. It flagged an unnecessary border-color transition when the default Balanced button became selected. Button color transitions were removed; explanatory SVG motion remains. A fresh report on the corrected deployed assets is recorded below and in the README.
 
 Private screenshots and browser harness reports stay outside the public repository. Public CI, asset-hash checks and official mobile/desktop PageSpeed results are delivery evidence and are recorded after publication, separately from the local checks.
