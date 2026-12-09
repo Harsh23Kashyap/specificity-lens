@@ -49,7 +49,7 @@ A failed output retains at least one claim marked unsupported by the released an
 
 The paper’s guarantee averages over calibration and test draws under exchangeability and annotation assumptions. Observed errors on one fixed, small calibration/test split neither certify each answer nor refute that marginal guarantee. The source-mixture application reweights the same test outputs and creates no new independent evidence. The source slice and hash split do not establish representativeness or safety for unseen sources.
 
-The full [source coverage ledger](SOURCE_COVERAGE.md), [protocol](PROTOCOL.md), [findings](FINDINGS.md), [validation record](VALIDATION.md), [UI review](UI-REVIEW.md) and [third-party notices](THIRD_PARTY.md) document these boundaries. Built by Harsh Kashyap with Codex assistance. Independent work, without author affiliation or endorsement.
+The full [source coverage ledger](SOURCE_COVERAGE.md), [protocol](PROTOCOL.md), [findings](FINDINGS.md), [validation record](VALIDATION.md), [UI review](UI-REVIEW.md) and [third-party notices](THIRD_PARTY.md) document these boundaries. Built by Harsh Kashyap. Independent work, without author affiliation or endorsement.
 
 ## Hosted quality checks
 
