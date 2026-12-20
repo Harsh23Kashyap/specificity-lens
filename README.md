@@ -18,6 +18,9 @@ The proposed extension **did not improve retained content**. A development-only 
 
 Python 3.11 and Node 24 were used locally. Install only the required analysis dependency:
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
