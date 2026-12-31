@@ -4,7 +4,9 @@
   "files": {
     "README.md": {
       "before": "13b3c152183abd4c2d20ce05bdf81e7501769c215e7cd5293465783dc4827f6f",
-      "after": "53ea7c2f7fb72b1c778bfa63e05fe29f44cd73575b35bfcc576af2212e0e4727"
+      "after": "0ad97850c2347f19e55108d4c62bab3385092021fe494c10abd5dc1a1e356916",
+      "website_navigation": "[Interactive review](https://harsh23kashyap.github.io/specificity-lens/upgraded/)",
+      "before_navigation": "53ea7c2f7fb72b1c778bfa63e05fe29f44cd73575b35bfcc576af2212e0e4727"
     },
     "THIRD_PARTY.md": {
       "before": "5e3778f2dfd8dda92bd2f543b6a6bd2651fbd2ebb95ecbc7a01afc388f88638c",

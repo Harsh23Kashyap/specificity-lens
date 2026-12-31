@@ -1,5 +1,7 @@
 # Specificity Lens
 
+[Interactive review](https://harsh23kashyap.github.io/specificity-lens/upgraded/)
+
 An independent saved-output study of **Language Models with Conformal Factuality Guarantees** by Christopher Mohri and Tatsunori Hashimoto (ICML 2024), with an interactive filtering-policy and source-mixture workbench.
 
 [Explore the application](https://harsh23kashyap.github.io/specificity-lens/) · [Source paper](https://proceedings.mlr.press/v235/mohri24a.html) · [Frozen protocol](PROTOCOL.md) · [Findings](FINDINGS.md)
